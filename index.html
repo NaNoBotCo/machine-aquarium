@@ -149,16 +149,23 @@ body.focus .who[aria-pressed=false]{opacity:.55}
 .census .who[aria-pressed=true]{border-color:#e8fbf8;background:#14343f}
 body.focus .census .who[aria-pressed=false]{opacity:.45}
 .hud .k{font-size:13.5px;color:#9fc0c8;margin-top:2px}
-.calmb{flex:none;min-height:44px;font-weight:600;border-color:#7fe0c9;color:#bff5e6}
-.calmx{display:none}
-/* calm view */
-body.calm{overflow:hidden}
-body.calm .tank{position:fixed;inset:0;height:100vh;height:100dvh;border-radius:0;z-index:50;box-shadow:none}
-body.calm .hud{opacity:.55}body.calm .hud .n{font-size:30px}body.calm .hud .u,body.calm #hSkip{display:none}
-body.calm .cap{top:auto;bottom:70px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:min(640px,88vw);text-align:center;font-size:18px;background:#03111a99;transition:opacity 1.6s}
-body.calm .calmx{display:block;position:absolute;right:14px;top:12px;z-index:4;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff30;background:#03111a88;color:#e6f6f8;font-size:26px;line-height:1;padding:0;min-height:0}
-.cap .dot{vertical-align:middle;margin-top:-2px}
-@media(max-width:640px){.census{gap:0 8px}.census .who{grid-template-columns:26px minmax(0,1fr);grid-template-areas:"i n" "i v" "b b";padding:6px 4px;gap:1px 7px;min-height:0}.census .who canvas{width:26px;height:14px}.census .nm{font-size:14px;line-height:1.25}.census .nm small{display:none}.census .v{font-size:13px;color:var(--muted)}.bar{flex-wrap:wrap}.calmb{order:3;width:100%}main{padding:14px 14px 28px}.tank{height:clamp(440px,70vh,600px);border-radius:18px 18px 0 0}.feed{border-radius:0 0 18px 18px;padding:8px 2px 10px}.feed b{font-size:12px}.feed .c,.feed .pay{font-size:12px}
+/* calm is the opening view: a big quiet tank; details wake on touch and fade when idle */
+.dsep{align-self:center;font-size:14px;color:var(--muted);margin:0 2px 0 8px}
+body.calm .tank{height:calc(100svh - 36px);min-height:460px;max-height:1100px}
+.tank:fullscreen{height:100vh;max-height:none;border-radius:0}
+body.calm .hud .n{font-size:clamp(34px,5vw,48px)}body.calm #hSkip{display:none}
+body.calm .cap{top:auto;bottom:74px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:min(640px,88vw);text-align:center;font-size:18px;background:#03111a99;transition:opacity 1.6s}
+.hud,.here,.fsb{transition:opacity 1.2s}
+body.calm.idle .hud{opacity:.4}body.calm.idle .here,body.calm.idle .fsb{opacity:0;pointer-events:none}
+.here{display:none}body.calm .here{display:flex;flex-direction:column;align-items:flex-end;gap:6px;position:absolute;right:16px;top:16px;max-width:min(560px,calc(100% - 300px));z-index:2}
+.here .hn{font-size:14px;color:#cfe6ea;text-shadow:0 1px 8px #000}
+#here{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#here button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid #ffffff22;background:#03111acc;color:#eaf7f9;font-size:14px}
+#here button b{font-weight:500;color:#a9c6cc;font-variant-numeric:tabular-nums}
+#here button[aria-pressed=true]{border-color:#fff;background:#14343f}
+.fsb{display:none}body.calm .fsb{display:grid;place-items:center;position:absolute;left:16px;bottom:16px;z-index:4;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff2a;background:#03111a99;color:#e6f6f8;padding:0;min-height:0}
+.card .cv small{font-size:14px;color:#a9c6cc;letter-spacing:0}.cap .dot{vertical-align:middle;margin-top:-2px}
+@media(max-width:640px){body.calm .fsb{left:auto;bottom:auto;right:12px;top:12px}body.calm .here{left:12px;right:12px;top:auto;bottom:72px;max-width:none;align-items:flex-start}body.calm .here #here{justify-content:flex-start}body.calm .cap{bottom:auto;top:118px;font-size:16px}.dsep{flex-basis:100%;margin:4px 0 0}.census{gap:0 8px}.census .who{grid-template-columns:26px minmax(0,1fr);grid-template-areas:"i n" "i v" "b b";padding:6px 4px;gap:1px 7px;min-height:0}.census .who canvas{width:26px;height:14px}.census .nm{font-size:14px;line-height:1.25}.census .nm small{display:none}.census .v{font-size:13px;color:var(--muted)}.bar{flex-wrap:wrap}.calmb{order:3;width:100%}main{padding:14px 14px 28px}.tank{height:clamp(440px,70vh,600px);border-radius:18px 18px 0 0}.feed{border-radius:0 0 18px 18px;padding:8px 2px 10px}.feed b{font-size:12px}.feed .c,.feed .pay{font-size:12px}
  .hud{left:14px;top:12px}.cap{left:12px;right:12px;top:128px;max-width:none;font-size:15.5px}.card{left:10px;right:10px;top:auto;bottom:10px;width:auto}
  .mapfoot{grid-template-columns:1fr}.legend .fams{grid-template-columns:1fr}.legend h4{margin-top:6px}.verdicts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.cap{transition:none}}
@@ -167,11 +174,12 @@ body.calm .calmx{display:block;position:absolute;right:14px;top:12px;z-index:4;w
 <h1 id="tTitle"></h1><p class="lead" id="tLead"></p>
 <div class="tank" id="tankBox"><canvas id="tank" tabindex="0" role="img"></canvas>
  <div class="hud" aria-live="polite"><div class="d" id="hDate"></div><div class="n" id="hTime">—</div><div class="u" id="hUnit"></div><div class="k" id="hScale"></div><div class="k" id="hSkip"></div></div>
- <button class="calmx" id="calmX" type="button">×</button>
+ <div class="here" aria-label="here"><span class="hn" id="hereN"></span><div id="here"></div></div>
+ <button class="fsb" id="fsB" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <div class="cap" id="cap"></div><div class="card" id="card" hidden></div>
 </div>
 <div class="feed" id="feed"></div>
-<div class="bar"><button class="play" id="play" type="button"></button><div class="line"><canvas id="spark" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1439" value="0" step="1"><div class="ends"><span>00:00</span><span>23:59</span></div></div><button class="chip calmb" id="calmB" type="button"></button></div>
+<div class="bar"><button class="play" id="play" type="button"></button><div class="line"><canvas id="spark" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1439" value="0" step="1"><div class="ends"><span>00:00</span><span>23:59</span></div></div></div>
 <div class="days" id="days"></div>
 <h3 class="cenh" id="cenH"></h3><div class="census" id="legend" role="group"></div>
 <div class="maphead"><h3 id="mH"></h3><span class="t" id="mT"></span></div>
@@ -330,6 +338,10 @@ cm_eats:'กินหมวด{f}เป็นส่วนใหญ่ในช�
 Object.assign(S.my,{cen_h:'ဘယ်သူက ဘယ်သူလဲ · ယနေ့ ယခုထိ တောင်းဆိုမှု၊ အချိုးအတိုင်း',cen_so_far:'ယနေ့ ယခုထိ တောင်းဆိုမှု {n}',cen_fish:'ယခု ကန်ထဲတွင် ငါး {n} ကောင်',scale:'ငါး ၁ ကောင် = တောင်းဆိုမှု {n}',scale1:'ငါး ၁ ကောင် = တောင်းဆိုမှု ၁',skip:'ငါး {n} ကောင် မဆွဲရသေး (ကန်ပြည့်)',
 calm:'အေးဆေးစွာ ကြည့်ရန်',calm_exit:'အေးဆေးမြင်ကွင်းမှ ထွက်ရန်',calm_key:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။',
 cm_eats:'ဤနာရီတွင် {f} ကို အများဆုံး စားနေသည် ({p}%)။',cm_today:'ယနေ့ ယခုထိ တောင်းဆိုမှု {n}။',cm_beat:'{p} ခန့်တိုင်း ပြန်လာသည်။',cm_tag_swarm:'အုပ်စုလိုက် ရောက်လာပြီး ငြိမ်သွားသည်။',cm_tag_always:'နာရီတိုင်းနီးပါး ရှိသည်။',cm_tag_visits:'ရံဖန်ရံခါ လာသည်၊ နေ့တိုင်း မဟုတ်။',cm_tag_steady:'တစ်နေ့လုံး ညီညီ ကူးသည်။'});
+Object.assign(S.en,{calm:'Calm',replay:'Replay a day faster:',fs:'Full screen',here_n:'{n} fish in the water now',key_calm:'The latest day, 9 Dec, at real speed, at this hour in Chiang Mai. One fish is one request. Point at a fish for its name; tap it for notes. Tap a name in the tank to follow it.',calm_key:'9 Dec at real speed, at this hour in Chiang Mai. One fish is one request.'});
+Object.assign(S.th,{calm:'ผ่อนคลาย',replay:'ดูวันอื่นแบบเร่ง:',fs:'เต็มจอ',here_n:'ตอนนี้มีปลา {n} ตัวในน้ำ',key_calm:'วันล่าสุด 9 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ ชี้ที่ปลาเพื่อดูชื่อ แตะเพื่ออ่านบันทึก แตะชื่อในตู้เพื่อตามดู',calm_key:'9 ธ.ค. ความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ'});
+Object.assign(S.my,{calm:'အေးဆေး',replay:'အခြားရက်ကို အမြန်ပြန်ကြည့်ရန်-',fs:'မျက်နှာပြင်အပြည့်',here_n:'ယခု ရေထဲတွင် ငါး {n} ကောင်',key_calm:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အမည်သိရန် ငါးကို ညွှန်ပါ၊ မှတ်စုဖတ်ရန် ထိပါ။ လိုက်ကြည့်ရန် ကန်ထဲရှိ အမည်ကို ထိပါ။',calm_key:'ဒီ ၉၊ တကယ့်အမြန်နှုန်း၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။'});
+Object.assign(S.en,{cv_unit:'requests that day'});Object.assign(S.th,{cv_unit:'คำขอในวันนั้น'});Object.assign(S.my,{cv_unit:'ထိုနေ့ တောင်းဆိုမှု'});
 
 /* Engine. Counts come from the Voight-Kampff data (VK, CL, GE); where each creature swims is drawn, not measured. */
 let L='en';
@@ -383,7 +395,7 @@ function seek(m){RP.m=Math.max(0,Math.min(1439.99,m));RP.feedN=[0,0,0,0,0,0];RP.
  for(const sp of SPS)for(let h=0;h<24&&h*60<RP.m;h++){let n=0;for(let i=h*60;i<Math.min(RP.m,h*60+60);i++)n+=R.mins[sp][i]*Math.min(1,RP.m-i);const sh=feedShare(sp,h);sh.forEach((x,f)=>{RP.feedN[f]+=n*x;RP.feedBy[f][sp]=(RP.feedBy[f][sp]||0)+n*x});RP.pay+=n*sh[0]*payShare(sp,h)}
  RP.ev=RP.events.findIndex(e=>e.m>=RP.m);if(RP.ev<0)RP.ev=RP.events.length;CR.forEach(c=>c.st='out');MP=[];
  /* the water is never empty: fish from the last few minutes are already swimming */
- if(TW&&!RM){const unit=unitNow(),m=Math.floor(RP.m),n0=CR.length;for(let i=Math.max(0,m-(RP.calm?0:RP.fast?20:3));i<=m;i++)for(const sp of SPS){let k=R.mins[sp][i]/unit;while(k>0&&CR.length-n0<160){if(Math.random()<k*(RP.calm?.45:1)){spawn(sp,Math.floor(i/60),i);const c=CR.at(-1);c.x=40+Math.random()*(TW-80);c.y=TH*(.12+Math.random()*.6);c.vx=(Math.random()-.5)*2}k-=1}}MP=[]}
+ if(TW&&!RM){const unit=unitNow(),m=Math.floor(RP.m),n0=CR.length;for(let i=Math.max(0,m-(RP.calm?0:RP.fast?20:3));i<=m;i++)for(const sp of SPS){let k=R.mins[sp][i]/unit*(RP.calm?.25:1);while(k>0&&CR.length-n0<160){if(Math.random()<k){spawn(sp,Math.floor(i/60),i);const c=CR.at(-1);c.x=40+Math.random()*(TW-80);c.y=TH*(.12+Math.random()*.6);c.vx=(Math.random()-.5)*2}k-=1}}MP=[]}
  hud();feedRow()}
 
 /* ---------- tank ---------- */
@@ -409,7 +421,7 @@ function update(dt){tick(dt);const k=RM?0:dt*60*(RP.calm?.55:1);
  for(const c of CR){let ax=0,ay=0;c.wa+=(Math.random()-.5)*.22*k;ax+=Math.cos(c.wa)*.03;ay+=Math.sin(c.wa)*.015;
   if(c.st==='in'){const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy)+.01;ax+=dx/d*.14*c.fast-c.vx*.02;ay+=dy/d*.14*c.fast-c.vy*.02;
    if(c.deny&&c.y>c.ty-70&&Math.abs(dx)<40){c.st='out';c.vy=-2.2;c.vx=(c.x<TW/2?-1:1)*1.4;if(SPARKS.length<300)for(let j=0;j<4;j++)SPARKS.push({x:c.x,y:c.y+6,vx:(Math.random()-.5)*1.6,vy:-Math.random()*1.2,l:1})}
-   else if(d<12){c.st='eat';c.et=RP.calm?2.5+Math.random()*4:.5+Math.random()*.4;RP.glowF[c.f]=Math.min(6,RP.glowF[c.f]+.35)}}
+   else if(d<12){c.st='eat';c.et=RP.calm?4+Math.random()*4:.5+Math.random()*.4;RP.glowF[c.f]=Math.min(6,RP.glowF[c.f]+.35)}}
   else if(c.st==='eat'){c.et-=dt;ax+=(c.tx-c.x)*.01-c.vx*.15;ay+=(c.ty-c.y)*.01-c.vy*.15;if(c.et<=0)c.st='out'}
   else{if(!c.exit)c.exit=c.x<TW/2?-1:1;ax+=c.exit*.14;ay-=.01}
   if(PTR.on){const dx=c.x-PTR.x,dy=c.y-PTR.y,d2=dx*dx+dy*dy;if(d2<12100){const d=Math.sqrt(d2)+1;ax+=dx/d*.45*(1-d/110);ay+=dy/d*.45*(1-d/110)}}
@@ -462,10 +474,10 @@ function spark(){const cv=$('spark'),r=cv.getBoundingClientRect(),d=Math.min(dev
  c.globalAlpha=1;c.fillStyle='#fff';RP.events.forEach(e=>{const x=pad+ww*e.m/1440;c.beginPath();c.moveTo(x-4*d,0);c.lineTo(x+4*d,0);c.lineTo(x,5*d);c.fill()})}
 function card(){const el=$('card');$('tankBox').classList.toggle('picked',!!SEL);if(!SEL){el.hidden=true;return}const sp=SEL,R=rday(),a=R.mins[sp],n=a.reduce((x,y)=>x+y,0),pk=Math.max(...a),pi=a.indexOf(pk),w=[0,0,0,0,0,0];R.diet[sp].forEach(row=>row.forEach((v,i)=>w[FI6[i]]+=v));const tw=w.reduce((x,y)=>x+y,0)||1;
  const top=w.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]).filter(x=>x[0]).slice(0,3).map(([v,i])=>s('f_'+FEED[i])+' '+Math.round(100*v/tw)+'%').join(' · '),gs=(ANA[sp]&&ANA[sp].gist)||[];
- el.innerHTML=`<button class="x" type="button" aria-label="${esc(s('close'))}">×</button><div class="cn"><i style="background:${col(sp)}"></i>${esc(spName(sp))}</div><div class="cv">${N(n)}</div><p>${esc(spOwner(sp))}</p><p>${esc(s('day_n',{n:N(n)}))}</p>${pk?`<p>${esc(s('day_peak',{n:N(pk),t:hm(pi)}))}</p>`:''}${top?`<p>${esc(s('ate'))}: ${esc(top)}</p>`:''}${gs.map(g=>`<p><b>${esc(s('lab_g'))}:</b> ${esc(g)}</p>`).join('')}`;
+ el.innerHTML=`<button class="x" type="button" aria-label="${esc(s('close'))}">×</button><div class="cn"><i style="background:${col(sp)}"></i>${esc(spName(sp))}</div><p>${esc(spOwner(sp))}</p><div class="cv">${N(n)} <small>${esc(s('cv_unit'))}</small></div>${pk?`<p>${esc(s('day_peak',{n:N(pk),t:hm(pi)}))}</p>`:''}${top?`<p>${esc(s('ate'))}: ${esc(top)}</p>`:''}${(RP.calm?facts(sp).slice(0,4):gs).map(g=>`<p>${RP.calm?'':`<b>${esc(s('lab_g'))}:</b> `}${esc(g)}</p>`).join('')}`;
  el.hidden=false;el.querySelector('.x').onclick=()=>{SEL=null;card()}}
-function dayChips(){$('days').innerHTML=RDAYS.map(d=>`<button class="chip" type="button" aria-pressed="${d===RP.day}" data-d="${d}">${esc(s('l_'+d.slice(5).replace('-','')))}</button>`).join('')+`<button class="chip" type="button" id="speed" aria-pressed="${!RP.fast}">${esc(s(RP.fast?'slow':'fast'))}</button>`;
- $('days').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>setDay(b.dataset.d,true));$('speed').onclick=()=>{RP.fast=!RP.fast;RP.acc={};dayChips();$('key').textContent=s(RP.fast?'key_fast':'key_slow')}}
+function dayChips(){$('days').innerHTML=`<button class="chip" type="button" id="calmC" aria-pressed="${RP.calm}">${esc(s('calm'))}</button><span class="dsep">${esc(s('replay'))}</span>`+RDAYS.map(d=>`<button class="chip" type="button" aria-pressed="${!RP.calm&&d===RP.day}" data-d="${d}">${esc(s('l_'+d.slice(5).replace('-','')))}</button>`).join('')+(RP.calm?'':`<button class="chip" type="button" id="speed" aria-pressed="${!RP.fast}">${esc(s(RP.fast?'slow':'fast'))}</button>`);
+ $('days').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(RP.calm)calm(false);setDay(b.dataset.d,true)});$('calmC').onclick=()=>calm(true);if($('speed'))$('speed').onclick=()=>{RP.fast=!RP.fast;RP.acc={};dayChips();$('key').textContent=s(RP.fast?'key_fast':'key_slow')}}
 function setDay(d,go){RP.day=d;RP.acc={};RP.ent={};SEL=null;prepDay();seek(d==='2026-10-02'?21*60+5:d==='2026-09-11'?11*60:0);dayChips();card();mapDay();say(s('d_'+d.slice(5).replace('-',''),{n:N(rday().total)}));if(go&&!RM)RP.run=true;hud()}
 
 /* ---------- legend ---------- */
@@ -481,11 +493,11 @@ function census(){const el=$('legend');if(!el||!RP.cum[SPS[0]])return;const mi=M
   b.setAttribute('aria-label',`${spName(sp)} · ${spOwner(sp)}: ${s('cen_so_far',{n:N(v)})}, ${s('cen_fish',{n})}`);b.classList.toggle('in',n>0)})}
 /* ---------- name tags: one fish of each caller carries its name ---------- */
 const LEAD={};
-function tags(g,time){const now=performance.now()/1000,spot=RP.spot&&RP.spot.t>now?RP.spot.sp:null,mob=TW<600,max=RP.calm?(spot?1:0):mob?5:9,placed=[];
+let HOV=null;function tags(g,time){const now=performance.now()/1000;HOV=null;if(PTR.on&&PTR.mouse){let bd=50*50;for(const c of CR){if(c.st==='out')continue;const d=(c.x-PTR.x)**2+(c.y-PTR.y)**2;if(d<bd){bd=d;HOV=c}}}const spot=HOV?HOV.sp:RP.spot&&RP.spot.t>now?RP.spot.sp:null,mob=TW<600,max=RP.calm?(spot?1:0):mob?5:9,placed=[];
  const by={};for(const c of CR)if(c.st!=='out'&&c.x>20&&c.x<TW-20)(by[c.sp]=by[c.sp]||[]).push(c);
  const order=Object.keys(by).sort((a,b)=>(b===spot)-(a===spot)||(b===FOCUS)-(a===FOCUS)||(b===SEL)-(a===SEL)||by[a].length-by[b].length);let n=0;
  g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='source-over';g.font=`600 ${mob?12:13}px system-ui,-apple-system,"Noto Sans Thai","Noto Sans Myanmar",sans-serif`;g.textBaseline='middle';
- for(const sp of order){if(n>=max)break;if(RP.calm&&sp!==spot)continue;if((FOCUS&&sp!==FOCUS)||(SEL&&sp!==SEL))continue;let c=LEAD[sp];if(!c||c.gone||c.st==='out'||!by[sp].includes(c)){c=by[sp].reduce((b,x)=>Math.abs(x.x-TW/2)<Math.abs(b.x-TW/2)?x:b);LEAD[sp]=c}
+ for(const sp of order){if(n>=max)break;if(RP.calm&&sp!==spot)continue;if((FOCUS&&sp!==FOCUS)||(SEL&&sp!==SEL))continue;let c=HOV&&HOV.sp===sp?HOV:LEAD[sp];if(!c||c.gone||c.st==='out'||!by[sp].includes(c)){c=by[sp].reduce((b,x)=>Math.abs(x.x-TW/2)<Math.abs(b.x-TW/2)?x:b);LEAD[sp]=c}
   const t=spName(sp),w=g.measureText(t).width+16,h=22;let x=c.x+12,y=c.y-26;if(x+w>TW-6)x=c.x-12-w;if(y<6)y=c.y+14;
   if(placed.some(p=>x<p[0]+p[2]&&x+w>p[0]&&y<p[1]+p[3]&&y+h>p[1]))continue;placed.push([x,y,w,h]);n++;
   if(sp===spot){g.globalAlpha=.8;g.strokeStyle=col(sp);g.lineWidth=1.5;g.beginPath();g.arc(c.x,c.y,18+Math.sin(time*3)*2,0,6.283);g.stroke()}
@@ -497,7 +509,7 @@ function tags(g,time){const now=performance.now()/1000,spot=RP.spot&&RP.spot.t>n
 function facts(sp){const a=ANA[sp]||{},mi=Math.min(1440,Math.ceil(RP.m)),h=Math.min(23,Math.floor(RP.m/60)),f=[],sh=feedShare(sp,h),fi=sh.indexOf(Math.max(...sh)),tg=tagOf(sp);
  if(a.day)f.push(dayG(sp));if(a.gate&&RP.day>='2026-12-04')f.push(gateG(a));
  if(a.rep)f.push(a.rep[0]>=1380&&a.rep[0]<=1500?s('h_g_day'):s('cm_beat',{p:per(a.rep[0])}));
- if(tg)f.push(s('cm_tag_'+tg.slice(2)));
+ if(tg&&a.day!=='flat')f.push(s('cm_tag_'+tg.slice(2)));
  if(sh[fi]>0)f.push(s('cm_eats',{f:s('f_'+FEED[fi]),p:Math.round(100*sh[fi])}));
  f.push(s('cm_today',{n:N(RP.cum[sp][mi])}));if(a.with&&a.with.length)f.push(s('g_with',{x:a.with.map(spName).join(', ')})+'.');return f}
 let chatAt=0;function chatter(now){const gap=RP.calm?24:8;if(!RP.run||SEL||now-chatAt<gap||$('cap').classList.contains('on'))return;
@@ -505,11 +517,15 @@ let chatAt=0;function chatter(now){const gap=RP.calm?24:8;if(!RP.run||SEL||now-c
  here.sort((a,b)=>(RP.said[a]||0)-(RP.said[b]||0));const sp=here[0],f=facts(sp),i=(RP.fi[sp]||0)%f.length;RP.fi[sp]=i+1;RP.said[sp]=now;chatAt=now;
  RP.spot={sp,t:now+(RP.calm?9:5.5)};say(f[i],sp,true)}
 /* ---------- calm view: the latest day at real speed, one fish per request ---------- */
-let BEFORE=null;function calm(on){if(on===RP.calm)return;const tb=$('tankBox');
- if(on){BEFORE={day:RP.day,m:RP.m,fast:RP.fast};RP.calm=true;document.body.classList.add('calm');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
-  RP.day=RDAYS.at(-1);RP.acc={};RP.ent={};SEL=null;FOCUS=null;document.body.classList.remove('focus');prepDay();tSize();const cm=(Date.now()/6e4+420)%1440;seek(cm);mapDay();RP.run=!RM;chatAt=performance.now()/1000-16;say(s('calm_key'));tank.focus({preventScroll:true})}
- else{RP.calm=false;document.body.classList.remove('calm');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});RP.fast=BEFORE?BEFORE.fast:true;tSize();setDay(BEFORE?BEFORE.day:RP.day,false);seek(BEFORE?BEFORE.m:0);RP.run=false;$('calmB').focus({preventScroll:true})}
- dayChips();legend();hud()}
+function calm(on){if(on===RP.calm&&on)return;
+ if(on){RP.calm=true;document.body.classList.add('calm');RP.day=RDAYS.at(-1);RP.acc={};RP.ent={};SEL=null;FOCUS=null;document.body.classList.remove('focus');prepDay();tSize();const cm=(Date.now()/6e4+420)%1440;seek(cm);mapDay();RP.run=!RM;chatAt=performance.now()/1000-16;say(s('calm_key'));card()}
+ else{RP.calm=false;document.body.classList.remove('calm');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});RP.fast=true;tSize()}
+ $('key').textContent=s(RP.calm?'key_calm':RP.fast?'key_fast':'key_slow');dayChips();legend();here(true);hud()}
+/* who is in the water now: a quiet row in the tank, shown while someone is looking */
+function here(build){const el=$('here');if(build||!el.children.length){el.innerHTML=SPS.map(sp=>`<button type="button" data-s="${esc(sp)}" hidden><i class="dot" style="background:${col(sp)}"></i><span>${esc(spName(sp))}</span><b></b></button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();focus(FOCUS===b.dataset.s?null:b.dataset.s)})}
+ const now={};for(const c of CR)if(c.st!=='out')now[c.sp]=(now[c.sp]||0)+1;
+ el.querySelectorAll('button').forEach(b=>{const n=now[b.dataset.s]||0;b.hidden=!n;b.querySelector('b').textContent=n;b.setAttribute('aria-pressed',FOCUS===b.dataset.s);b.setAttribute('aria-label',`${spName(b.dataset.s)}: ${s('cen_fish',{n})}`)});
+ $('hereN').textContent=s('here_n',{n:Object.values(now).reduce((a,b)=>a+b,0)})}
 
 /* ---------- map, run by the tank's clock ---------- */
 const mc=$('map'),mx=mc.getContext('2d'),CM={lng:98.98,lat:18.79};let MW=0,MH=0,MD=1,SC=1,CX=10,CY=17.5,MOB=false,landC=null,nightC=null,nightKey='',MP=[],MDRAWN=[],MSEL=null;
@@ -655,16 +671,18 @@ function guide(){const G=VK.guide,sps=order(),tm=x=>{const [d,t]=x.split(' ');re
 /* ---------- words, events, loop ---------- */
 function texts(){document.title=s('title')+' · Mot Dang';$('tTitle').textContent=s('title');$('tLead').textContent=s('lead');legend();dayChips();$('key').textContent=s(RP.fast?'key_fast':'key_slow');$('time').setAttribute('aria-label',s('time'));
  $('mH').textContent=s('mH');$('mKey').textContent=s(GD&&GD.kind==='colo'?'key_colo':'key_cty');$('mSpeed').textContent=s('drag');$('cH').textContent=s('cH');$('cLead').textContent=s('cLead');clues();$('gH').textContent=s('more');$('howS').textContent=s('how');$('gLead').textContent=s('g_lead');guide();
- if($('cap').classList.contains('on'))say(s('d_'+RP.day.slice(5).replace('-',''),{n:N(rday().total)}));$('calmB').textContent=s('calm');$('calmX').setAttribute('aria-label',s('calm_exit'));$('pitch').textContent=s('pitch');$('ctaA').textContent=s('cta');hud();$('feed').innerHTML='';feedRow();mapText(true);card();placeCard()}
+ if($('cap').classList.contains('on'))say(s('d_'+RP.day.slice(5).replace('-',''),{n:N(rday().total)}));$('fsB').setAttribute('aria-label',s('fs'));$('fsB').title=s('fs');$('key').textContent=s(RP.calm?'key_calm':RP.fast?'key_fast':'key_slow');here(true);$('pitch').textContent=s('pitch');$('ctaA').textContent=s('cta');hud();$('feed').innerHTML='';feedRow();mapText(true);card();placeCard()}
 const tp=e=>{const r=tank.getBoundingClientRect();PTR.x=e.clientX-r.left;PTR.y=e.clientY-r.top};
-tank.addEventListener('pointermove',e=>{tp(e);PTR.on=true});tank.addEventListener('pointerleave',()=>PTR.on=false);tank.addEventListener('pointercancel',()=>PTR.on=false);
+tank.addEventListener('pointermove',e=>{tp(e);PTR.on=true;PTR.mouse=e.pointerType==='mouse'});tank.addEventListener('pointerleave',()=>PTR.on=false);tank.addEventListener('pointercancel',()=>PTR.on=false);
 tank.addEventListener('pointerup',e=>{tp(e);if(e.pointerType!=='mouse')setTimeout(()=>PTR.on=false,400);let b=null,bd=34*34;for(const c of CR){if(c.st==='out')continue;const d=(c.x-PTR.x)**2+(c.y-PTR.y)**2;if(d<bd){bd=d;b=c}}
  if(b)SEL=SEL===b.sp?null:b.sp;else{RIP.push({x:PTR.x,y:PTR.y,l:1});SEL=null}card()});
 const play=()=>{if(RP.run)RP.run=false;else{if(RP.m>=1439)seek(0);RP.run=true}hud()};
 tank.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();RP.run=false;seek(RP.m+10)}else if(e.key==='ArrowLeft'){e.preventDefault();RP.run=false;seek(RP.m-10)}else if(e.key===' '){e.preventDefault();play()}else if(e.key==='Escape'){SEL=null;card()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RP.calm)calm(false)});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&RP.calm)calm(false);setTimeout(tSize,60)});
-$('calmB').onclick=()=>calm(true);$('calmX').onclick=()=>calm(false);
+document.addEventListener('fullscreenchange',()=>{setTimeout(tSize,60)});
+$('fsB').onclick=()=>{const tb=$('tankBox');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(tb.requestFullscreen)tb.requestFullscreen().catch(()=>{});else if(tb.webkitRequestFullscreen)tb.webkitRequestFullscreen()};
+/* details wake when someone points at or touches the tank, and fade when they stop */
+let idleT=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),4500)};
+['pointermove','pointerdown','focusin','keydown'].forEach(t=>$('tankBox').addEventListener(t,wake));
 $('play').onclick=play;$('time').oninput=()=>{RP.run=false;seek(+$('time').value)};
 let drag=null;const mp=e=>{const r=mc.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 const mhit=(x,y)=>{let b=null,bd=1e9;for(const d of MDRAWN){const dd=Math.hypot(d.x-x,d.y-y);if(dd<Math.max(16,d.r+4)&&dd<bd){bd=dd;b=d}}return b};
@@ -673,9 +691,9 @@ mc.addEventListener('pointermove',e=>{const [x,y]=mp(e);if(drag&&MOB&&e.buttons)
 mc.addEventListener('pointerup',e=>{const [x,y]=mp(e),moved=drag&&drag.moved;drag=null;if(moved)return;const h=mhit(x,y);MSEL=h?(MSEL===h.id?null:h.id):null;placeCard()});
 $('lang').onchange=()=>{L=$('lang').value;document.documentElement.lang=L;texts()};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{tSize();mSize();spark();$('legend').querySelectorAll('.who').forEach(b=>icon(b.querySelector('canvas'),b.dataset.s))},120)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)RP.run=false});
-analyse();tSize();mSize();setDay(RP.day,false);texts();
-let last=0,slow=0;const loop=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&TW){update(dt);paint(now/1000);if(!RP.calm)mPaint(now,dt);hud();chatter(now/1000);slow+=dt;if(slow>.25){slow=0;census();if(!RP.calm){feedRow();spark();mapText()}}}if(!RM)requestAnimationFrame(loop)};
-if(RM){paint(0);mPaint(0,0);spark()}else{requestAnimationFrame(loop);setTimeout(()=>{if(!RP.run&&RP.m===21*60+5)play()},900)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)RP.run=false;else if(RP.calm&&!RM){seek((Date.now()/6e4+420)%1440);RP.run=true}});
+analyse();tSize();mSize();setDay(RP.day,false);texts();calm(true);wake();
+let last=0,slow=0;const loop=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&TW){update(dt);paint(now/1000);mPaint(now,dt);hud();chatter(now/1000);slow+=dt;if(slow>.25){slow=0;census();here();feedRow();spark();mapText()}}if(!RM)requestAnimationFrame(loop)};
+if(RM){paint(0);mPaint(0,0);spark()}else{requestAnimationFrame(loop)}
 
 </script></body></html>
