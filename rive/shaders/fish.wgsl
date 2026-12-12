@@ -69,7 +69,7 @@ struct Skin {
     col: vec4f,      // rgb, kind: 0 fish 1 card 2 no head 3 racks 4 many
     body: vec4f,     // depth, depth at the tail, snout, where the body ends
     tail: vec4f,     // fork, mark, tail depth, pace
-    heart: vec4f,    // x, y, radius
+    heart: vec4f,    // x, y, radius, how often it reads the rules
     eye: vec4f,      // x, y, radius
     gut: array<vec4f, 2>,    // share of each resource
     hours: array<vec4f, 6>,  // 24 hours
@@ -150,7 +150,7 @@ fn vs(@location(0) g: vec4f, @location(1) i0: vec4f, @location(2) i1: vec4f, @lo
         let a = abs(v);
         let edge = mix(-0.47 + 0.15 * fork, -0.5, pow(a, 1.5));
         p = vec3f(mix(P0 + 0.012, edge, g.x), v * mix(b.y * 0.9, ht, pow(g.x, 1.25)), 0.0);
-        if (kind == 0 || kind == 4) { p.z = 0.012 * g.x * sin(v * 9.0 + i2.x); }
+        if (kind == 0 || kind >= 4) { p.z = 0.012 * g.x * sin(v * 9.0 + i2.x); }
         e = vec2f(g.x, v);
     } else if (part == 2) {
         let u = 0.3 + 0.48 * g.x;
@@ -203,6 +203,16 @@ fn vs(@location(0) g: vec4f, @location(1) i0: vec4f, @location(2) i1: vec4f, @lo
         let r = 0.30 * f;
         p = vec3f(ux(um), -0.16 * h, 0.0) + q * vec3f(max(gl * v * 0.5 - 0.0018, 0.0), r, min(r, wide(f, h) * 0.62) * thin) * step(0.0005, v);
         e = vec2f(f32(k), v);
+    } else if (part == 8) {
+        // two whiskers under the chin, as long as it reads the rules often
+        let l = h * (0.35 + 2.1 * S[sp].heart.w) * select(0.0, 1.0, kind == 5);
+        let u = g.x;
+        let probe = 0.5 + 0.5 * sin(t * 3.1 + g.w * 1.3 + i2.x * 0.2);
+        let root = vec3f(0.435, -0.42 * prof(b, 0.9, kind), g.w * 0.010);
+        let way = vec3f(mix(-0.10, 0.75, probe) * u + 0.35 * u * u, -0.95 * u + 0.25 * u * u, g.w * (0.35 * u + 0.12 * sin(t * 2.3 + u * 3.0)));
+        n = vec3f(0.3 * cos(g.y), 0.2, sin(g.y));
+        p = root + way * l + vec3f(cos(g.y), 0.0, sin(g.y)) * 0.0065 * (1.0 - 0.75 * u) * select(0.0, 1.0, kind == 5);
+        e = vec2f(u, 0.0);
     } else {
         let k = F.beat[sp / 4][sp % 4];
         let q = pow(max(sin(t * 6.9115 + i2.x * 0.2 * (1.0 - F.misc.y)), 0.0), 3.0);
@@ -287,6 +297,8 @@ fn fsIn(v: VO) -> @location(0) vec4f {
         if (k == 4) { m = step(0.55, fract(q.x * 0.7)) * step(0.55, fract(q.y * 0.7)); }
         c = mix(c, c * 0.45, m * spec * 0.7);
         if (organ > 0.5 && abs(organ - 1.0) > 0.5) { keep = 0.30; }
+    } else if (part == 8) {
+        c = mix(col, vec3f(1.0, 0.96, 0.85), 0.45 + 0.35 * v.e.x) * (lit + 0.2);
     } else {
         let k = v.e.x;
         c = mix(col, vec3f(1.0, 0.93, 0.82), 0.45) * (0.25 + k * (0.9 + 1.0 * v.e.y)) + hl * 0.3;
@@ -327,6 +339,25 @@ fn mark(id: i32, u: f32, y: f32, f: f32, h: f32) -> f32 {
         return smoothstep(0.66, 0.58, d) - 2.0 * smoothstep(0.34, 0.26, d);
     }
     if (id == 7) { return smoothstep(-0.24, -0.32, w) * smoothstep(0.15, 0.18, u) * smoothstep(0.88, 0.84, u); }
+    if (id == 14) {
+        // butterflyfish: a bar over the eye, a false eye by the tail, thin lines between
+        let bar = smoothstep(0.045, 0.030, abs(u - 0.845 - 0.03 * w));
+        let d = length(vec2f(x - ux(0.14), y - 0.30 * f)) / max(h, 1e-4);
+        let eye = smoothstep(0.24, 0.20, d) - 2.0 * smoothstep(0.17, 0.14, d);
+        let lines = 0.40 * smoothstep(0.55, 0.9, sin((u * 1.2 + abs(w) * 0.16) * 62.0)) * smoothstep(0.24, 0.30, u) * smoothstep(0.78, 0.74, u);
+        return select(select(lines, eye, d < 0.24), -bar, bar > 0.01);
+    }
+    if (id == 15) {
+        // goatfish: one long stripe, a dark patch at the tail
+        let st = smoothstep(0.13, 0.07, abs(w - 0.10)) * smoothstep(0.16, 0.22, u);
+        return st - smoothstep(0.13, 0.08, abs(u - 0.06)) * 0.9;
+    }
+    if (id == 16) {
+        // sardine: a dark back, a row of spots
+        let q = (u - 0.24) / 0.085;
+        let d = length(vec2f((fract(q) - 0.5) * 1.1, (w - 0.18) * 2.2));
+        return -max(smoothstep(0.40, 0.62, w) * 0.75, smoothstep(0.36, 0.24, d) * step(0.0, q) * step(q, 6.0));
+    }
     if (id == 8) { return -smoothstep(0.79, 0.81, u); }
     if (id == 9) {
         let q = (u - 0.14) / 0.16;
@@ -348,7 +379,6 @@ fn fsOut(v: VO, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
     let organ = F.misc.z;
     let t = F.cam.w;
     let L = F.sun.w;
-    let facet = normalize(cross(dpdx(v.w), dpdy(v.w)));
     var n = normalize(v.n);
     let V = normalize(F.cam.xyz - v.w);
     let face = dot(n, V);
@@ -380,19 +410,6 @@ fn fsOut(v: VO, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
         c += vec3f(0.9, 1.0, 1.0) * hl * (0.35 + 0.75 * L);
         a = mix(0.78 + 0.22 * fr, 0.07 + 0.75 * fr, spec);
         a = max(a, abs(m) * mix(0.80, 0.22, spec));
-        if (kind == 1) {
-            // a fish printed on card; the back was never finished
-            if (v.l.z > 0.0) {
-                let ink = 0.85 + 0.15 * sin(v.l.x * 260.0) * sin(v.l.y * 260.0);
-                c = (c * 0.85 + col * 0.25) * ink;
-            } else {
-                c = vec3f(0.62, 0.46, 0.30) * (0.42 + 0.75 * lit) * (0.90 + 0.10 * sin(v.l.y * 520.0));
-                let brace = max(step(abs(v.l.x - 0.12), 0.012), step(abs(v.l.y), 0.010) * step(abs(v.l.x - 0.05), 0.2));
-                c = mix(c, vec3f(0.38, 0.27, 0.17), brace * 0.8);
-            }
-            a = mix(1.0, 0.30, spec);
-            if (!ff) { a = 0.0; }
-        }
         if (kind == 2) {
             // nobody at the front: the skin ends and the inside shows
             if (!ff) { c = mix(col * 0.16, vec3f(0.01, 0.015, 0.02), 0.5) * (0.5 + lit); a = mix(0.92, 0.30, spec); }
@@ -400,21 +417,11 @@ fn fsOut(v: VO, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
             c = mix(c, vec3f(1.0, 0.90, 0.96) * (0.7 + 0.5 * lit), rim * 0.85);
             a = max(a, rim * 0.9);
         }
-        if (kind == 3) {
-            var fn3 = facet;
-            if (dot(fn3, V) < 0.0) { fn3 = -fn3; }
-            let box = lamp(fn3);
-            c = mix(vec3f(0.05, 0.07, 0.085), col * 0.42, 0.45) * (0.45 + 1.1 * box);
-            c += col * fr * 0.20;
-            let r = floor((v.l.y / max(f, 1e-3)) * 4.0 + 8.0);
-            let row = abs(fract((v.l.y / max(f, 1e-3)) * 4.0) - 0.5);
-            let cell = vec2f(v.e.x, r);
-            let hs = fract(sin(dot(cell, vec2f(12.98, 78.23))) * 43758.5);
-            let on = step(0.45, fract(hs * 7.0 + t * (0.5 + 1.8 * hs)));
-            let dot2 = step(row, 0.20) * step(abs(v.e.y - (0.30 + 0.40 * hs)), 0.10);
-            c += mix(col, vec3f(1.0, 0.75, 0.5), hs) * dot2 * on * 2.0;
-            if (v.e.y < 0.09 || v.e.y > 0.91) { c *= 0.35; }
-            a = mix(1.0, 0.34, spec);
+        if (kind == 4) {
+            // sardines: mirrors that flash as they turn
+            let g = pow(max(1.0 - abs(abs(n.y) - 0.25 - 0.25 * sin(t * 0.9 + v.w.x * 3.0)), 0.0), 5.0);
+            c = mix(c, vec3f(0.80, 0.90, 0.96) * (0.45 + 0.75 * lit), 0.62 * smoothstep(0.55, 0.05, w) * (1.0 - 0.75 * max(-m, 0.0)));
+            c += vec3f(0.75, 0.90, 1.0) * g * (0.15 + 0.55 * L) * (1.0 - 0.6 * spec);
         }
         if (organ > 0.5) { a *= 0.75; }
     } else if (part == 1) {

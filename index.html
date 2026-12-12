@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050f15">
-<meta name="description" content="The machines that came to motdang.net, as fish in a tank: real days replayed minute by minute, where they came from, and what their timing gives away.">
+<meta name="description" content="The machines that came to motdang.net, as sea animals in a tank: real days replayed minute by minute, where they came from, and what their timing gives away.">
 <meta property="og:title" content="Machine Aquarium · Mot Dang">
-<meta property="og:description" content="The machines that came to motdang.net, as fish in a tank: real days replayed minute by minute, where they came from, and what their timing gives away.">
+<meta property="og:description" content="The machines that came to motdang.net, as sea animals in a tank: real days replayed minute by minute, where they came from, and what their timing gives away.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nanobotco.github.io/machine-aquarium/">
 <meta property="og:image" content="https://nanobotco.github.io/machine-aquarium/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Glowing fish in a dark blue tank, each one a machine that visited motdang.net, with their names.">
+<meta property="og:image:alt" content="More than two hundred red crabs, each one a request from ClaudeBot, pouring over a seabed whose hills are 93 days of visits to motdang.net.">
 <meta name="twitter:title" content="Machine Aquarium · Mot Dang">
 <meta name="twitter:image" content="https://nanobotco.github.io/machine-aquarium/card.png">
 <meta name="twitter:card" content="summary_large_image"><title>Machine Aquarium · Mot Dang</title><style>
@@ -33,7 +33,7 @@ h3{font-size:20px;margin:0 0 4px;line-height:1.3}
 .legend h4{margin:0;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.03em}
 .legend .row{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
 .who{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 12px 6px 8px;font-size:15px;background:#0a1d26;border:1px solid var(--line);min-height:40px}
-.who canvas{width:30px;height:16px;flex:none}
+.who canvas{width:34px;height:22px;flex:none}
 .who[aria-pressed=true]{border-color:#e8fbf8;background:#14343f}
 .legend .hint{font-size:14px;color:var(--muted);margin:2px 0 0}
 body.focus .who[aria-pressed=false]{opacity:.55}
@@ -122,7 +122,7 @@ body.focus .who[aria-pressed=false]{opacity:.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .g{border:1px solid var(--line);border-radius:18px;padding:16px;background:#071820}
 .g header{display:flex;gap:10px;align-items:center}.g header div{flex:1;min-width:0}.g h3{font-size:18px;overflow-wrap:anywhere;margin:0}.g header p{margin:0;font-size:14px}
-.g header canvas{width:44px;height:24px;flex:none}
+.g header canvas{width:72px;height:45px;flex:none}
 .tag{font-size:13px;border:1px solid #3c6670;border-radius:999px;padding:3px 10px;white-space:nowrap;color:#d7eef0}
 .gn{font-size:28px;font-weight:300;font-variant-numeric:tabular-nums;margin:10px 0 4px}.gn .quiet{font-size:14px}
 .grow{display:flex;gap:14px;align-items:center}.gc{width:118px;flex:none;text-align:center}.gc svg{width:110px;height:110px;display:block;margin:auto}.gc svg text{fill:#9fb6bc;font-size:9px;font-family:system-ui}.bh{font-size:13px;color:var(--muted)}.bh b{color:var(--ink)}
@@ -146,7 +146,7 @@ body.focus .who[aria-pressed=false]{opacity:.55}
 .census{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px;margin:0 0 8px}
 .census .who{display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"i n v" "i b b";align-items:center;gap:3px 10px;border-radius:12px;padding:7px 10px;background:none;border:1px solid transparent;text-align:left;width:100%;min-height:48px;opacity:1;color:var(--ink)}
 .census .who:hover{background:#0a1d26}
-.census .who canvas{grid-area:i;width:36px;height:18px}
+.census .who canvas{grid-area:i;width:40px;height:25px}
 .census .nm{grid-area:n;font-size:15.5px;font-weight:600;overflow-wrap:anywhere}.census .nm small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
 .census .v{grid-area:v;font-size:14.5px;font-variant-numeric:tabular-nums;color:#d9ecef}
 .census .b{grid-area:b;height:6px;border-radius:3px;background:#12262e;overflow:hidden}.census .b i{display:block;height:100%;width:0;border-radius:3px}
@@ -185,7 +185,7 @@ body.calm.idle .hud{opacity:.4}body.calm.idle .here,body.calm.idle .fsb{opacity:
 /* specimen under the glass */
 .card{width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;padding:12px 14px 12px}
 .card .cn span{overflow-wrap:anywhere}.card .cn small{font-weight:400;color:var(--muted);font-size:13px;margin-left:4px}
-.card canvas.spec{position:static;inset:auto;display:block;width:100%;height:160px;margin:2px 0 4px;cursor:pointer;touch-action:manipulation}
+.card .an{margin:0 0 2px;font-size:13px;line-height:1.35;color:var(--muted)}.card .an b{color:var(--ink);font-weight:600}.card canvas.spec{position:static;inset:auto;display:block;width:100%;height:160px;margin:2px 0 4px;cursor:pointer;touch-action:manipulation}
 .card .rd,.card .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
 .card .rd b,.card .tl b{display:block;font-size:22px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2}
 .card .rd span,.card .tl span{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
@@ -246,7 +246,7 @@ body.sea .card canvas.spec{border-radius:0}
 <div class="place" id="place" hidden></div><div class="geo-hours" id="geoHours" hidden></div><div class="geo-list" id="geoList"></div><p class="ob-note" id="geoNote"></p><section class="evidence"><h3 id="footTitle"></h3><p class="ob-note" id="footNote"></p><p class="quiet" id="footLegend"></p><div class="foot-rows" id="footRows"></div></section></section></div>
 <a class="nh-link" href="#nh" data-nt="link">◌ &nbsp; Natural history · changes across time</a>
 <section id="nh" aria-labelledby="nhTitle"><div class="nh-kicker" data-nt="kicker">Machine ecology / longitudinal archive</div><div class="nh-head"><h2 id="nhTitle" data-nt="title">Natural history observatory</h2><span class="nh-chip" id="nhCoverage"></span></div><p class="nh-muted" data-nt="intro">Look for persistent change, shared rhythms and shifts in ecological roles. Select a finding to inspect the evidence.</p><div class="nh-grid"><article class="nh-card"><div class="nh-kicker" data-nt="k1">01 / Evolution candidates</div><h3 data-nt="h1">Changing phenotypes</h3><p class="nh-muted" data-nt="n1">Seven-day observations of the same declared caller (last window overlaps prior window by one day). A changing pattern is not yet evidence of inherited evolution.</p><div class="nh-controls"><label for="nhSpecies" data-nt="caller">Caller</label><select id="nhSpecies"></select><button id="nhInspect" data-nt="inspectWeek">Inspect selected week ↗</button></div><div class="nh-muted" data-nt="persist">Persistent changes · three non-overlapping weeks on either side, separated by at least 10 percentage points in every week.</div><div class="nh-list" id="nhChangeList"></div><div id="nhTraits"></div><div id="nhTraitInfo" class="nh-row"></div><p class="nh-why" id="nhTraitWhy"></p></article><article class="nh-card"><div class="nh-kicker" data-nt="k2">02 / Echoes</div><h3 data-nt="h2">Independent names, similar rhythms?</h3><p class="nh-muted" data-nt="n2">Ranked by agreement in daily log-count changes in both halves of the archive.</p><div class="nh-list" id="nhEchoList"></div><div id="nhEchoChart"></div><p class="nh-why" id="nhEchoWhy"></p></article><article class="nh-card"><div class="nh-kicker" data-nt="k3">03 / Migration candidates</div><h3 data-nt="h3">Shifting serving footprints</h3><p class="nh-muted" data-nt="n3">Same caller, two comparable replay dates. Dashed grey = unlisted share.</p><div class="nh-controls"><select aria-label="Serving footprint caller" data-nt-aria="geoSel" id="nhGeoSpecies"></select></div><div id="nhGeoChart"></div><p class="nh-why" id="nhGeoWhy"></p></article><article class="nh-card"><div class="nh-kicker" data-nt="k4">04 / Adaptation candidates</div><h3 data-nt="h4">Before and after a site intervention</h3><p class="nh-muted" data-nt="n4">Mean daily requests, 2–3 Dec vs 5–6 Dec. The fix and gate occurred within 27 minutes on 4 Dec.</p><div id="nhAdaptChart"></div><p class="nh-why" data-nt="why4">A natural experiment candidate, not a causal result. Weekday, traffic mix and two overlapping interventions are confounders.</p></article><article class="nh-card"><div class="nh-kicker" data-nt="k5">05 / Emergence & disappearance</div><h3 data-nt="h5">Arrivals, absences, returns</h3><p class="nh-muted" data-nt="n5">At least seven silent observed days next to seven days with activity on at least three days.</p><div class="nh-list" id="nhLifeList"></div><div id="nhLifeChart"></div><p class="nh-why" id="nhLifeWhy"></p></article><article class="nh-card"><div class="nh-kicker" data-nt="k6">06 / Niche substitution candidates</div><h3 data-nt="h6">One rises as another falls</h3><p class="nh-muted" data-nt="n6">Opposing changes in absolute requests for the same resource on 30 Nov and 5 Dec.</p><div class="nh-list" id="nhNicheList"></div><div id="nhNicheChart"></div><p class="nh-why" id="nhNicheWhy"></p></article></div><details><summary data-nt="proofQ">What would demonstrate actual evolution?</summary><p class="nh-muted" data-nt="proofA">Track versioned, attributable agents and stable measurement coverage; observe trait changes persist and pass to successor versions; compare independent lineages and known environmental interventions. User-agent labels are not individual identities. These are discovery instruments, not proof of ancestry, coordination, competition or cause.</p></details></section>
-<details class="how"><summary id="howS"></summary><p class="key" id="lgHint"></p><p class="key" id="key"></p><p class="key" id="seaKey" hidden></p><p class="key" id="mKey"></p></details>
+<details class="how"><summary id="howS"></summary><p class="key" id="castKey"></p><p class="key" id="lgHint"></p><p class="key" id="key"></p><p class="key" id="seaKey" hidden></p><p class="key" id="mKey"></p></details>
 <h2 id="cH"></h2><p class="lead" id="cLead"></p>
 <div id="clues"></div>
 <div id="bill"></div>
@@ -265,13 +265,13 @@ o_chrome:'says Chrome, isn’t',o_dc:'browsers on data-centre networks: Alibaba,
 l_0911:'11 Sep · busiest',l_1002:'2 Oct · biggest swarm',l_1205:'5 Dec · told to pay',l_1209:'9 Dec · latest',fast:'Whole day',slow:'Slow',
 d_0911:'The busiest day: {n} requests.',d_1002:'The day of the biggest swarm.',d_1205:'The first full day of search answering machines “402: pay first”.',d_1209:'Search pages leave the data from 7 Dec, 21:42, so search is missing here.',
 swarm:'{t} · {who}: {n} requests in one minute',
-rp_unit:'{n} requests this minute',key_fast:'A whole day in 1½ minutes. One fish ≈ 250 requests, swimming to what its caller asked for. Machines only. Chiang Mai time.',key_slow:'One minute a second. One fish ≈ 20 requests. Machines only. Chiang Mai time.',
+rp_unit:'{n} requests this minute',key_fast:'A whole day in 1½ minutes. One animal ≈ 250 requests, swimming to what its caller asked for. Machines only. Chiang Mai time.',key_slow:'One minute a second. One animal ≈ 20 requests. Machines only. Chiang Mai time.',
 f_search:'Search',f_places:'Place pages',f_forms:'Forms',f_files:'Site files',f_data:'Data',f_doors:'Locked doors',pay:'told to pay: {n}',
 play:'Play',pause:'Pause',again:'Again',close:'Close',time:'Time of day',
 day_n:'{n} requests this day',day_peak:'Busiest minute: {n} at {t}',ate:'Ate',
 mH:'Where they came from',mT:'{t} Chiang Mai · {u} UTC',
-key_colo:'Each ring is the Cloudflare data centre that answered, usually the one nearest the caller, split by caller for this hour. Sparks fly to Chiang Mai with each fish. Night is shaded. Gold diamonds: people’s visits that week, by country, from the visit counter.',
-key_cty:'Each ring is the country of the caller’s address, split by caller for this hour; data centres are recorded only from 26 Nov. Sparks fly to Chiang Mai with each fish. Night is shaded. Gold diamonds: people’s visits that week, by country, from the visit counter.',
+key_colo:'Each ring is the Cloudflare data centre that answered, usually the one nearest the caller, split by caller for this hour. Sparks fly to Chiang Mai with each arrival. Night is shaded. Gold diamonds: people’s visits that week, by country, from the visit counter.',
+key_cty:'Each ring is the country of the caller’s address, split by caller for this hour; data centres are recorded only from 26 Nov. Sparks fly to Chiang Mai with each arrival. Night is shaded. Gold diamonds: people’s visits that week, by country, from the visit counter.',
 top:'This hour:',ppl:'People that week: {n} visits',ppl_none:'No count of people for this week.',p_hour:'This hour, by caller',p_day:'All day',p_ppl:'People’s visits that week',drag:'Drag the map sideways to move it.',
 cH:'Reading the clock',cLead:'Timing is evidence. Each panel shows what the data says, the simplest story that fits it, and what would prove that story wrong. The numbers are measured. The stories are guesses, worked out by rules from the numbers.',
 lab_m:'Seen',lab_g:'Best guess',lab_k:'Would check it:',
@@ -306,13 +306,13 @@ o_chrome:'อ้างว่าเป็น Chrome แต่ไม่ใช่',
 l_0911:'11 ก.ย. · มากที่สุด',l_1002:'2 ต.ค. · ฝูงใหญ่ที่สุด',l_1205:'5 ธ.ค. · ถูกขอให้จ่าย',l_1209:'9 ธ.ค. · ล่าสุด',fast:'ทั้งวัน',slow:'ช้า',
 d_0911:'วันที่มากที่สุด: {n} คำขอ',d_1002:'วันที่มีฝูงใหญ่ที่สุด',d_1205:'วันเต็มวันแรกที่ช่องค้นหาตอบเครื่องว่า “402: จ่ายก่อน”',d_1209:'หน้าค้นหาออกจากข้อมูลตั้งแต่ 7 ธ.ค. 21:42 น. วันนี้จึงไม่มีการค้นหา',
 swarm:'{t} · {who}: {n} คำขอในนาทีเดียว',
-rp_unit:'{n} คำขอในนาทีนี้',key_fast:'ทั้งวันใน 1 นาทีครึ่ง ปลาหนึ่งตัว ≈ 250 คำขอ ว่ายไปหาสิ่งที่ผู้ขอต้องการ เฉพาะเครื่อง เวลาเชียงใหม่',key_slow:'หนึ่งนาทีต่อวินาที ปลาหนึ่งตัว ≈ 20 คำขอ เฉพาะเครื่อง เวลาเชียงใหม่',
+rp_unit:'{n} คำขอในนาทีนี้',key_fast:'ทั้งวันใน 1 นาทีครึ่ง สัตว์หนึ่งตัว ≈ 250 คำขอ ว่ายไปหาสิ่งที่ผู้ขอต้องการ เฉพาะเครื่อง เวลาเชียงใหม่',key_slow:'หนึ่งนาทีต่อวินาที สัตว์หนึ่งตัว ≈ 20 คำขอ เฉพาะเครื่อง เวลาเชียงใหม่',
 f_search:'ค้นหา',f_places:'หน้าสถานที่',f_forms:'แบบฟอร์ม',f_files:'ไฟล์ของเว็บ',f_data:'ข้อมูล',f_doors:'ประตูล็อก',pay:'ถูกขอให้จ่าย: {n}',
 play:'เล่น',pause:'หยุด',again:'อีกครั้ง',close:'ปิด',time:'เวลาของวัน',
 day_n:'{n} คำขอในวันนี้',day_peak:'นาทีที่มากที่สุด: {n} เวลา {t}',ate:'กิน',
 mH:'มาจากไหน',mT:'{t} เวลาเชียงใหม่ · {u} UTC',
-key_colo:'วงแหวนแต่ละวงคือศูนย์ข้อมูล Cloudflare ที่ตอบคำขอ มักเป็นแห่งที่ใกล้ผู้ขอที่สุด แบ่งตามผู้ขอในชั่วโมงนี้ ประกายบินไปเชียงใหม่พร้อมปลาแต่ละตัว ส่วนที่แรเงาคือกลางคืน รูปเพชรสีทอง: การเข้าชมของคนในสัปดาห์นั้น แยกตามประเทศ จากตัวนับ',
-key_cty:'วงแหวนแต่ละวงคือประเทศของที่อยู่ผู้ขอ แบ่งตามผู้ขอในชั่วโมงนี้ ศูนย์ข้อมูลมีบันทึกตั้งแต่ 26 พ.ย. เท่านั้น ประกายบินไปเชียงใหม่พร้อมปลาแต่ละตัว ส่วนที่แรเงาคือกลางคืน รูปเพชรสีทอง: การเข้าชมของคนในสัปดาห์นั้น แยกตามประเทศ จากตัวนับ',
+key_colo:'วงแหวนแต่ละวงคือศูนย์ข้อมูล Cloudflare ที่ตอบคำขอ มักเป็นแห่งที่ใกล้ผู้ขอที่สุด แบ่งตามผู้ขอในชั่วโมงนี้ ประกายบินไปเชียงใหม่พร้อมสัตว์แต่ละตัว ส่วนที่แรเงาคือกลางคืน รูปเพชรสีทอง: การเข้าชมของคนในสัปดาห์นั้น แยกตามประเทศ จากตัวนับ',
+key_cty:'วงแหวนแต่ละวงคือประเทศของที่อยู่ผู้ขอ แบ่งตามผู้ขอในชั่วโมงนี้ ศูนย์ข้อมูลมีบันทึกตั้งแต่ 26 พ.ย. เท่านั้น ประกายบินไปเชียงใหม่พร้อมสัตว์แต่ละตัว ส่วนที่แรเงาคือกลางคืน รูปเพชรสีทอง: การเข้าชมของคนในสัปดาห์นั้น แยกตามประเทศ จากตัวนับ',
 top:'ชั่วโมงนี้:',ppl:'คนในสัปดาห์นั้น: เข้าชม {n} ครั้ง',ppl_none:'ไม่มีตัวเลขคนของสัปดาห์นี้',p_hour:'ชั่วโมงนี้ แยกตามผู้ขอ',p_day:'ทั้งวัน',p_ppl:'การเข้าชมของคนสัปดาห์นั้น',drag:'ลากแผนที่ไปด้านข้างเพื่อเลื่อน',
 cH:'อ่านนาฬิกา',cLead:'เวลาเป็นหลักฐาน แต่ละช่องแสดงสิ่งที่ข้อมูลบอก เรื่องที่ง่ายที่สุดที่เข้ากับข้อมูล และสิ่งที่จะพิสูจน์ว่าเรื่องนั้นผิด ตัวเลขวัดได้จริง ส่วนเรื่องเล่าเป็นการเดา คิดด้วยกฎจากตัวเลข',
 lab_m:'เห็น',lab_g:'เดาว่า',lab_k:'ตรวจได้โดย:',
@@ -333,7 +333,7 @@ c_h:'นิสัยที่เปลี่ยน',c_q:'แต่ละรา�
 c_m_up:'×{x} ตั้งแต่ {d}',c_m_down:'ลดเหลือ 1/{x} ตั้งแต่ {d}',c_g_ours:'ตรงกับวันที่ช่องค้นหาเริ่มขอให้เครื่องจ่าย: น่าจะเป็นการตอบสนอง',c_g_before_cut:'เปลี่ยนหลายชั่วโมงก่อนการค้นหาออกจากข้อมูลเวลา 21:42 น. 7 ธ.ค. การเปลี่ยนจึงมาจากฝั่งพวกเขา',c_g_cut:'วันเดียวกับที่การค้นหาออกจากข้อมูล: อาจเป็นที่ข้อมูล ไม่ใช่ที่ผู้ขอ',c_g_theirs:'ไม่มีบันทึกการเปลี่ยนฝั่ง motdang.net ในสัปดาห์นั้น: เริ่มที่ฝั่งพวกเขา',c_k:'บันทึกของผู้สร้างเองในสัปดาห์นั้น',
 t_h:'ใครมาพร้อมกัน',t_q:'ผู้ขอรายใดขึ้นลงในสิบนาทีเดียวกัน',t_m:'สอดคล้อง {r} ทีละสิบนาทีตลอด 93 วัน',t_g:'มีสิ่งเดียวกันทำให้เริ่ม: ผู้ควบคุมคนเดียว หรือตัวกระตุ้นเดียว เช่นหน้าใหม่หรือลิงก์ที่ถูกแชร์',t_k:'หน้าเดียวกันที่ถูกขอในนาทีเดียวกัน',
 per_m:'{n} นาที',per_h1:'ชั่วโมง',per_h:'{n} ชั่วโมง',per_d1:'วัน',per_d:'{n} วัน',
-g_h:'คู่มือดูปลา',g_lead:'93 วัน 8 ก.ย. – 9 ธ.ค. 2026 จากข้อมูล Voight-Kampff เวลาเชียงใหม่',
+g_h:'คู่มือดูสัตว์',g_lead:'93 วัน 8 ก.ย. – 9 ธ.ค. 2026 จากข้อมูล Voight-Kampff เวลาเชียงใหม่',
 g_bill:'ค่าอาหารของพวกมัน',g_bill_sub:'ค่าอ่านฐานข้อมูลเบื้องหลังช่องค้นหาของ motdang.net ที่ Cloudflare เรียกเก็บ 30 ส.ค. – 4 ธ.ค. 2026 แบ่งตามสัดส่วนคำขอค้นหาของแต่ละผู้ขอในแต่ละรอบบิล',g_bill_people:'คนค้นหาราว 115 ครั้ง หลังแก้ไขวันที่ 4 ธ.ค. การค้นหาหนึ่งครั้งอ่านราว 5,000 แถว แทนที่จะถึง 500,000',
 g_total:'คำขอใน 93 วัน',g_here:'อยู่ใน {p}% ของทุกนาที',g_pmin:'นาทีที่มากที่สุด: {n}, {t}',g_psec:'วินาทีที่มากที่สุด: {n}',g_from:'มาจาก: {c}',g_cost:'ส่วนของบิลค้นหา: {usd}',g_hour:'ชั่วโมงที่มากที่สุด',g_days:'รายวัน 8 ก.ย. – 9 ธ.ค.',g_with:'มาพร้อม {x}',
 t_steady:'สม่ำเสมอ',t_swarm:'มาเป็นฝูง',t_visits:'มาเป็นครั้ง ๆ',t_always:'อยู่ตลอด',
@@ -347,13 +347,13 @@ o_chrome:'Chrome ဟုဆိုသော်လည်း မဟုတ်',o_dc:'
 l_0911:'စက် ၁၁ · အများဆုံး',l_1002:'အောက် ၂ · အုပ်စုအကြီးဆုံး',l_1205:'ဒီ ၅ · ငွေတောင်းခံရ',l_1209:'ဒီ ၉ · နောက်ဆုံး',fast:'တစ်ရက်လုံး',slow:'နှေးနှေး',
 d_0911:'အများဆုံးနေ့- တောင်းဆိုမှု {n}။',d_1002:'အုပ်စုအကြီးဆုံး လာသောနေ့။',d_1205:'ရှာဖွေရေးက စက်များကို “402- အရင်ပေးပါ” ဟု ဖြေသော ပထမဆုံး ရက်ပြည့်။',d_1209:'ဒီဇင်ဘာ ၇ ၂၁:၄၂ မှစ၍ ရှာဖွေရေးစာမျက်နှာများ ဒေတာမှ ထွက်သွားသဖြင့် ဤနေ့တွင် ရှာဖွေမှု မပါပါ။',
 swarm:'{t} · {who}- တစ်မိနစ်အတွင်း တောင်းဆိုမှု {n}',
-rp_unit:'ဤမိနစ်အတွင်း တောင်းဆိုမှု {n}',key_fast:'တစ်ရက်လုံးကို ၁ မိနစ်ခွဲဖြင့်။ ငါးတစ်ကောင် ≈ တောင်းဆိုမှု ၂၅၀၊ တောင်းဆိုသူ လိုချင်ရာသို့ ကူးသွားသည်။ စက်များသာ။ ချင်းမိုင်စံတော်ချိန်။',key_slow:'တစ်စက္ကန့်လျှင် တစ်မိနစ်။ ငါးတစ်ကောင် ≈ တောင်းဆိုမှု ၂၀။ စက်များသာ။ ချင်းမိုင်စံတော်ချိန်။',
+rp_unit:'ဤမိနစ်အတွင်း တောင်းဆိုမှု {n}',key_fast:'တစ်ရက်လုံးကို ၁ မိနစ်ခွဲဖြင့်။ သတ္တဝါတစ်ကောင် ≈ တောင်းဆိုမှု ၂၅၀၊ တောင်းဆိုသူ လိုချင်ရာသို့ ကူးသွားသည်။ စက်များသာ။ ချင်းမိုင်စံတော်ချိန်။',key_slow:'တစ်စက္ကန့်လျှင် တစ်မိနစ်။ သတ္တဝါတစ်ကောင် ≈ တောင်းဆိုမှု ၂၀။ စက်များသာ။ ချင်းမိုင်စံတော်ချိန်။',
 f_search:'ရှာဖွေရေး',f_places:'နေရာစာမျက်နှာ',f_forms:'ဖောင်များ',f_files:'ဆိုက်ဖိုင်များ',f_data:'ဒေတာ',f_doors:'သော့ခတ်တံခါး',pay:'ငွေတောင်းခံရ- {n}',
 play:'ဖွင့်',pause:'ရပ်',again:'ပြန်',close:'ပိတ်',time:'နေ့၏ အချိန်',
 day_n:'ဤနေ့ တောင်းဆိုမှု {n}',day_peak:'အများဆုံးမိနစ်- {t} တွင် {n}',ate:'စားသည်',
 mH:'ဘယ်ကလာသလဲ',mT:'ချင်းမိုင် {t} · UTC {u}',
-key_colo:'ကွင်းတစ်ခုစီသည် တုံ့ပြန်ခဲ့သော Cloudflare ဒေတာစင်တာ ဖြစ်ပြီး ဤနာရီအတွက် တောင်းဆိုသူအလိုက် ခွဲထားသည်။ ငါးတစ်ကောင်စီနှင့်အတူ မီးပွားများ ချင်းမိုင်သို့ ပျံသည်။ အရိပ်သည် ညအချိန်။ ရွှေရောင်စိန်ပုံ- ထိုအပတ် လူများ၏ ဝင်ရောက်မှု၊ နိုင်ငံအလိုက်။',
-key_cty:'ကွင်းတစ်ခုစီသည် တောင်းဆိုသူ၏ လိပ်စာနိုင်ငံ ဖြစ်ပြီး ဤနာရီအတွက် တောင်းဆိုသူအလိုက် ခွဲထားသည်။ ဒေတာစင်တာများကို နိုဝင်ဘာ ၂၆ မှသာ မှတ်တမ်းတင်သည်။ ငါးတစ်ကောင်စီနှင့်အတူ မီးပွားများ ချင်းမိုင်သို့ ပျံသည်။ အရိပ်သည် ညအချိန်။ ရွှေရောင်စိန်ပုံ- ထိုအပတ် လူများ၏ ဝင်ရောက်မှု၊ နိုင်ငံအလိုက်။',
+key_colo:'ကွင်းတစ်ခုစီသည် တုံ့ပြန်ခဲ့သော Cloudflare ဒေတာစင်တာ ဖြစ်ပြီး ဤနာရီအတွက် တောင်းဆိုသူအလိုက် ခွဲထားသည်။ သတ္တဝါတစ်ကောင်စီနှင့်အတူ မီးပွားများ ချင်းမိုင်သို့ ပျံသည်။ အရိပ်သည် ညအချိန်။ ရွှေရောင်စိန်ပုံ- ထိုအပတ် လူများ၏ ဝင်ရောက်မှု၊ နိုင်ငံအလိုက်။',
+key_cty:'ကွင်းတစ်ခုစီသည် တောင်းဆိုသူ၏ လိပ်စာနိုင်ငံ ဖြစ်ပြီး ဤနာရီအတွက် တောင်းဆိုသူအလိုက် ခွဲထားသည်။ ဒေတာစင်တာများကို နိုဝင်ဘာ ၂၆ မှသာ မှတ်တမ်းတင်သည်။ သတ္တဝါတစ်ကောင်စီနှင့်အတူ မီးပွားများ ချင်းမိုင်သို့ ပျံသည်။ အရိပ်သည် ညအချိန်။ ရွှေရောင်စိန်ပုံ- ထိုအပတ် လူများ၏ ဝင်ရောက်မှု၊ နိုင်ငံအလိုက်။',
 top:'ဤနာရီ-',ppl:'ထိုအပတ် လူများ- ဝင်ရောက်မှု {n}',ppl_none:'ဤအပတ်အတွက် လူဦးရေ မရှိပါ။',p_hour:'ဤနာရီ၊ တောင်းဆိုသူအလိုက်',p_day:'တစ်ရက်လုံး',p_ppl:'ထိုအပတ် လူများ၏ ဝင်ရောက်မှု',drag:'မြေပုံကို ဘေးသို့ ဆွဲ၍ ရွှေ့ပါ။',
 cH:'နာရီကို ဖတ်ခြင်း',cLead:'အချိန်သည် သက်သေဖြစ်သည်။ အကွက်တစ်ခုစီက ဒေတာပြသည့်အရာ၊ ကိုက်ညီသော အလွယ်ဆုံးဇာတ်လမ်းနှင့် ထိုဇာတ်လမ်း မှားကြောင်း ပြနိုင်မည့်အရာကို ပြသည်။ ကိန်းဂဏန်းများကို တိုင်းထားသည်။ ဇာတ်လမ်းများသည် ကိန်းဂဏန်းမှ စည်းမျဉ်းဖြင့် တွက်ထားသော ခန့်မှန်းချက်များ ဖြစ်သည်။',
 lab_m:'မြင်ရသည်',lab_g:'ခန့်မှန်းချက်',lab_k:'စစ်ဆေးနိုင်သည်-',
@@ -374,7 +374,7 @@ c_h:'အလေ့အထ ပြောင်းလဲမှု',c_q:'တစ်ဦ�
 c_m_up:'{d} မှစ၍ ×{x}။',c_m_down:'{d} မှစ၍ 1/{x} သို့ ကျသည်။',c_g_ours:'ရှာဖွေရေးက စက်များကို ငွေစတောင်းသော ရက်များနှင့် တူသည်- ၎င်းကို တုံ့ပြန်ခြင်း ဖြစ်နိုင်သည်။',c_g_before_cut:'ဒီဇင်ဘာ ၇ ၂၁:၄၂ တွင် ရှာဖွေမှု ဒေတာမှ မထွက်မီ နာရီများစွာ အလိုက ပြောင်းသွားသဖြင့် ပြောင်းလဲမှုသည် သူတို့ဘက်မှ ဖြစ်သည်။',c_g_cut:'ရှာဖွေမှု ဒေတာမှ ထွက်သည့်နေ့နှင့် တူသည်- တောင်းဆိုသူ မဟုတ်ဘဲ ဒေတာကြောင့် ဖြစ်နိုင်သည်။',c_g_theirs:'ထိုအပတ်တွင် motdang.net ဘက်၌ ပြောင်းလဲမှု မှတ်တမ်း မရှိ- သူတို့ဘက်မှ စသည်။',c_k:'ထိုအပတ်အတွက် ဖန်တီးသူ၏ ကိုယ်ပိုင်မှတ်စုများ။',
 t_h:'ဘယ်သူတွေ အတူလာသလဲ',t_q:'မည်သည့်တောင်းဆိုသူများ ဆယ်မိနစ်တည်းတွင် အတူတက်ကျသလဲ',t_m:'၉၃ ရက်အတွင်း ဆယ်မိနစ်စီ ကိုက်ညီမှု {r}။',t_g:'အရာတစ်ခုတည်းက နှစ်ဦးလုံးကို စတင်စေသည်- အော်ပရေတာ တစ်ဦး၊ သို့မဟုတ် စာမျက်နှာအသစ် (သို့) မျှဝေထားသော လင့်ခ်ကဲ့သို့ အစပျိုးချက်တစ်ခု။',t_k:'မိနစ်တူတွင် တောင်းသော စာမျက်နှာတူများ။',
 per_m:'{n} မိနစ်',per_h1:'နာရီ',per_h:'{n} နာရီ',per_d1:'ရက်',per_d:'{n} ရက်',
-g_h:'ငါးလမ်းညွှန်',g_lead:'၉၃ ရက်၊ ၂၀၂၆ စက် ၈ – ဒီ ၉၊ Voight-Kampff ဒေတာမှ။ ချင်းမိုင်စံတော်ချိန်။',
+g_h:'သတ္တဝါ လမ်းညွှန်',g_lead:'၉၃ ရက်၊ ၂၀၂၆ စက် ၈ – ဒီ ၉၊ Voight-Kampff ဒေတာမှ။ ချင်းမိုင်စံတော်ချိန်။',
 g_bill:'အစာကျွေးရန် ကုန်ကျစရိတ်',g_bill_sub:'motdang.net ရှာဖွေရေး နောက်ကွယ် ဒေတာဘေ့စ်ဖတ်မှုအတွက် Cloudflare ၏ ငွေတောင်းခံမှု၊ ၂၀၂၆ ဩ ၃၀ – ဒီ ၄၊ ငွေတောင်းကာလတစ်ခုစီရှိ ရှာဖွေမှုအချိုးအလိုက် ခွဲထားသည်။',g_bill_people:'လူများ ရှာဖွေမှု ၁၁၅ ကြိမ်ခန့်။ ဒီဇင်ဘာ ၄ ပြင်ဆင်ပြီးနောက် ရှာဖွေမှုတစ်ကြိမ်သည် အတန်း ၅၀၀,၀၀၀ အစား ၅,၀၀၀ ခန့်သာ ဖတ်သည်။',
 g_total:'၉၃ ရက်အတွင်း တောင်းဆိုမှု',g_here:'မိနစ်များ၏ {p}% တွင် ရှိသည်',g_pmin:'အများဆုံးမိနစ်- {n}၊ {t}',g_psec:'အများဆုံးစက္ကန့်- {n}',g_from:'မှ- {c}',g_cost:'ရှာဖွေရေးငွေတောင်းခံလွှာ ဝေစု- {usd}',g_hour:'အများဆုံးနာရီ',g_days:'နေ့စဉ်၊ စက် ၈ – ဒီ ၉',g_with:'{x} နှင့် အတူလာသည်',
 t_steady:'ပုံမှန်',t_swarm:'အုပ်စုလိုက်',t_visits:'ခဏခဏ လာ',t_always:'အမြဲရှိ',
@@ -389,33 +389,33 @@ Object.assign(S.en,{lead:'motdang.net, a directory of northern Thailand, and the
 Object.assign(S.th,{lead:'motdang.net เว็บไซต์ข้อมูลภาคเหนือของไทย และเครื่องที่เข้ามาหา ทีละนาทีในหกวันจริง ผู้ขอแต่ละรายมีสีเดียวทั้งหน้า',how:'วิธีอ่าน',a_note:'คำขอตามชั่วโมงของวันตลอด 93 วัน เวลาเชียงใหม่ แถบ: 9:00–18:00 ของที่ที่เวลาทำงานเข้ากันที่สุด ตัวเลข: ชั่วโมงที่มากที่สุด ÷ ชั่วโมงที่เงียบที่สุด',cLead:'เวลาเป็นหลักฐาน แต่ละช่องวาดสิ่งที่ข้อมูลแสดง และเรื่องที่ง่ายที่สุดที่เข้ากัน ตัวเลขวัดได้จริง เรื่องเล่าเป็นการเดาด้วยกฎ'});
 Object.assign(S.my,{lead:'ထိုင်းမြောက်ပိုင်း လမ်းညွှန်ဆိုက် motdang.net နှင့် ၎င်းထံ လာသော စက်များ၊ တကယ့်ရက် ခြောက်ရက်တွင် မိနစ်အလိုက်။ တောင်းဆိုသူတစ်ဦးလျှင် အရောင်တစ်ခု။',how:'ဖတ်နည်း',a_note:'၉၃ ရက်အတွင်း နေ့၏နာရီအလိုက် တောင်းဆိုမှု၊ ချင်းမိုင်စံတော်ချိန်။ အစင်း- အလုပ်ချိန် အကိုက်ညီဆုံးနေရာ၏ ၉:၀၀–၁၈:၀၀။ ကိန်း- အများဆုံးနာရီ ÷ အငြိမ်ဆုံးနာရီ။',cLead:'အချိန်သည် သက်သေဖြစ်သည်။ အကွက်တစ်ခုစီက ဒေတာပြသည့်အရာနှင့် ကိုက်ညီသော အလွယ်ဆုံးဇာတ်လမ်းကို ဆွဲပြသည်။ ကိန်းဂဏန်းများကို တိုင်းထားပြီး ဇာတ်လမ်းများသည် စည်းမျဉ်းဖြင့် ခန့်မှန်းချက်များ ဖြစ်သည်။'});
 Object.assign(S.en,{h_g_short:'A timer, not a person.'});Object.assign(S.th,{h_g_short:'ตัวตั้งเวลา ไม่ใช่คน'});Object.assign(S.my,{h_g_short:'အချိန်မှတ်ကိရိယာ၊ လူမဟုတ်။'});
-Object.assign(S.en,{cen_h:'Who’s who · requests so far today, to scale',cen_so_far:'{n} requests so far today',cen_fish:'{n} fish in the tank now',scale:'1 fish = {n} requests',scale1:'1 fish = 1 request',skip:'{n} fish not drawn (tank full)',
-calm:'Calm view',calm_exit:'Leave the calm view',calm_key:'The latest day, 9 Dec, at real speed and at this hour in Chiang Mai. One fish is one request.',
+Object.assign(S.en,{cen_h:'Who’s who · requests so far today, to scale',cen_so_far:'{n} requests so far today',cen_fish:'{n} in the tank now',scale:'1 animal = {n} requests',scale1:'1 animal = 1 request',skip:'{n} not drawn (tank full)',
+calm:'Calm view',calm_exit:'Leave the calm view',calm_key:'The latest day, 9 Dec, at real speed and at this hour in Chiang Mai. One animal is one request.',
 cm_eats:'Eating mostly {f} this hour ({p}%).',cm_today:'{n} requests so far today.',cm_beat:'Comes back about every {p}.',cm_tag_swarm:'Arrives in swarms, then goes quiet.',cm_tag_always:'Here at almost every hour.',cm_tag_visits:'Comes now and then, not every day.',cm_tag_steady:'Swims at an even pace all day.'});
-Object.assign(S.th,{cen_h:'ใครเป็นใคร · คำขอวันนี้ถึงตอนนี้ ตามสัดส่วนจริง',cen_so_far:'วันนี้ถึงตอนนี้ {n} คำขอ',cen_fish:'ตอนนี้มีปลา {n} ตัวในตู้',scale:'ปลา 1 ตัว = {n} คำขอ',scale1:'ปลา 1 ตัว = 1 คำขอ',skip:'ปลา {n} ตัวไม่ได้วาด (ตู้เต็ม)',
-calm:'ดูแบบผ่อนคลาย',calm_exit:'ออกจากมุมผ่อนคลาย',calm_key:'วันล่าสุด 9 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ',
+Object.assign(S.th,{cen_h:'ใครเป็นใคร · คำขอวันนี้ถึงตอนนี้ ตามสัดส่วนจริง',cen_so_far:'วันนี้ถึงตอนนี้ {n} คำขอ',cen_fish:'ตอนนี้มีสัตว์ {n} ตัวในตู้',scale:'สัตว์ 1 ตัว = {n} คำขอ',scale1:'สัตว์ 1 ตัว = 1 คำขอ',skip:'สัตว์ {n} ตัวไม่ได้วาด (ตู้เต็ม)',
+calm:'ดูแบบผ่อนคลาย',calm_exit:'ออกจากมุมผ่อนคลาย',calm_key:'วันล่าสุด 9 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ สัตว์หนึ่งตัวคือหนึ่งคำขอ',
 cm_eats:'กินหมวด{f}เป็นส่วนใหญ่ในชั่วโมงนี้ ({p}%)',cm_today:'วันนี้ถึงตอนนี้ {n} คำขอ',cm_beat:'กลับมาราวทุก {p}',cm_tag_swarm:'มาเป็นฝูง แล้วก็เงียบไป',cm_tag_always:'อยู่เกือบทุกชั่วโมง',cm_tag_visits:'มาเป็นครั้งคราว ไม่ได้มาทุกวัน',cm_tag_steady:'ว่ายสม่ำเสมอทั้งวัน'});
-Object.assign(S.my,{cen_h:'ဘယ်သူက ဘယ်သူလဲ · ယနေ့ ယခုထိ တောင်းဆိုမှု၊ အချိုးအတိုင်း',cen_so_far:'ယနေ့ ယခုထိ တောင်းဆိုမှု {n}',cen_fish:'ယခု ကန်ထဲတွင် ငါး {n} ကောင်',scale:'ငါး ၁ ကောင် = တောင်းဆိုမှု {n}',scale1:'ငါး ၁ ကောင် = တောင်းဆိုမှု ၁',skip:'ငါး {n} ကောင် မဆွဲရသေး (ကန်ပြည့်)',
-calm:'အေးဆေးစွာ ကြည့်ရန်',calm_exit:'အေးဆေးမြင်ကွင်းမှ ထွက်ရန်',calm_key:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။',
+Object.assign(S.my,{cen_h:'ဘယ်သူက ဘယ်သူလဲ · ယနေ့ ယခုထိ တောင်းဆိုမှု၊ အချိုးအတိုင်း',cen_so_far:'ယနေ့ ယခုထိ တောင်းဆိုမှု {n}',cen_fish:'ယခု ကန်ထဲတွင် သတ္တဝါ {n} ကောင်',scale:'သတ္တဝါ ၁ ကောင် = တောင်းဆိုမှု {n}',scale1:'သတ္တဝါ ၁ ကောင် = တောင်းဆိုမှု ၁',skip:'သတ္တဝါ {n} ကောင် မဆွဲရသေး (ကန်ပြည့်)',
+calm:'အေးဆေးစွာ ကြည့်ရန်',calm_exit:'အေးဆေးမြင်ကွင်းမှ ထွက်ရန်',calm_key:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ သတ္တဝါတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။',
 cm_eats:'ဤနာရီတွင် {f} ကို အများဆုံး စားနေသည် ({p}%)။',cm_today:'ယနေ့ ယခုထိ တောင်းဆိုမှု {n}။',cm_beat:'{p} ခန့်တိုင်း ပြန်လာသည်။',cm_tag_swarm:'အုပ်စုလိုက် ရောက်လာပြီး ငြိမ်သွားသည်။',cm_tag_always:'နာရီတိုင်းနီးပါး ရှိသည်။',cm_tag_visits:'ရံဖန်ရံခါ လာသည်၊ နေ့တိုင်း မဟုတ်။',cm_tag_steady:'တစ်နေ့လုံး ညီညီ ကူးသည်။'});
-Object.assign(S.en,{calm:'Calm',replay:'Replay a day faster:',fs:'Full screen',here_n:'{n} fish in the water now',key_calm:'The latest day, 9 Dec, at real speed, at this hour in Chiang Mai. One fish is one request. Point at a fish for its name; tap it for notes. Tap a name in the tank to follow it.',calm_key:'9 Dec at real speed, at this hour in Chiang Mai. One fish is one request.'});
-Object.assign(S.th,{calm:'ผ่อนคลาย',replay:'ดูวันอื่นแบบเร่ง:',fs:'เต็มจอ',here_n:'ตอนนี้มีปลา {n} ตัวในน้ำ',key_calm:'วันล่าสุด 9 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ ชี้ที่ปลาเพื่อดูชื่อ แตะเพื่ออ่านบันทึก แตะชื่อในตู้เพื่อตามดู',calm_key:'9 ธ.ค. ความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ'});
-Object.assign(S.my,{calm:'အေးဆေး',replay:'အခြားရက်ကို အမြန်ပြန်ကြည့်ရန်-',fs:'မျက်နှာပြင်အပြည့်',here_n:'ယခု ရေထဲတွင် ငါး {n} ကောင်',key_calm:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အမည်သိရန် ငါးကို ညွှန်ပါ၊ မှတ်စုဖတ်ရန် ထိပါ။ လိုက်ကြည့်ရန် ကန်ထဲရှိ အမည်ကို ထိပါ။',calm_key:'ဒီ ၉၊ တကယ့်အမြန်နှုန်း၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။'});
+Object.assign(S.en,{calm:'Calm',replay:'Replay a day faster:',fs:'Full screen',here_n:'{n} in the water now',key_calm:'The latest day, 9 Dec, at real speed, at this hour in Chiang Mai. One animal is one request. Point at one for its name; tap it for notes. Tap a name in the tank to follow it.',calm_key:'9 Dec at real speed, at this hour in Chiang Mai. One animal is one request.'});
+Object.assign(S.th,{calm:'ผ่อนคลาย',replay:'ดูวันอื่นแบบเร่ง:',fs:'เต็มจอ',here_n:'ตอนนี้มีสัตว์ {n} ตัวในน้ำ',key_calm:'วันล่าสุด 9 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ สัตว์หนึ่งตัวคือหนึ่งคำขอ ชี้ที่ปลาเพื่อดูชื่อ แตะเพื่ออ่านบันทึก แตะชื่อในตู้เพื่อตามดู',calm_key:'9 ธ.ค. ความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ สัตว์หนึ่งตัวคือหนึ่งคำขอ'});
+Object.assign(S.my,{calm:'အေးဆေး',replay:'အခြားရက်ကို အမြန်ပြန်ကြည့်ရန်-',fs:'မျက်နှာပြင်အပြည့်',here_n:'ယခု ရေထဲတွင် သတ္တဝါ {n} ကောင်',key_calm:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ သတ္တဝါတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အမည်သိရန် ငါးကို ညွှန်ပါ၊ မှတ်စုဖတ်ရန် ထိပါ။ လိုက်ကြည့်ရန် ကန်ထဲရှိ အမည်ကို ထိပါ။',calm_key:'ဒီ ၉၊ တကယ့်အမြန်နှုန်း၊ ချင်းမိုင်တွင် ယခုနာရီ။ သတ္တဝါတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။'});
 Object.assign(S.en,{cv_unit:'requests that day'});Object.assign(S.th,{cv_unit:'คำขอในวันนั้น'});Object.assign(S.my,{cv_unit:'ထိုနေ့ တောင်းဆိုမှု'});
-Object.assign(S.en,{share:'Share this moment',snd:'Sound',snd_on:'Sound on',share_text:'Machines visiting motdang.net, drawn as fish: {d}, {t}, {n} in the tank.',share_fed:'I fed {n} of them.',share_done:'Picture saved. Link to this moment copied.',share_saved:'Picture saved.',pc_sub:'Every fish is a machine visiting motdang.net.',pc_fed:'Fed by hand: {n}',fed:'You fed {n}',
-calm_key:'9 Dec at real speed, at this hour in Chiang Mai. One fish is one request. Tap the water to feed them.',key_calm:'The latest day, 9 Dec, at real speed, at this hour in Chiang Mai. One fish is one request. Tap the water to drop food; point at a fish for its name; tap a fish for notes.'});
+Object.assign(S.en,{share:'Share this moment',snd:'Sound',snd_on:'Sound on',share_text:'Machines visiting motdang.net, drawn as sea animals: {d}, {t}, {n} in the tank.',share_fed:'I fed {n} of them.',share_done:'Picture saved. Link to this moment copied.',share_saved:'Picture saved.',pc_sub:'Every animal here is a machine visiting motdang.net.',pc_fed:'Fed by hand: {n}',fed:'You fed {n}',
+calm_key:'9 Dec at real speed, at this hour in Chiang Mai. One animal is one request. Tap the water to feed them.',key_calm:'The latest day, 9 Dec, at real speed, at this hour in Chiang Mai. One animal is one request. Tap the water to drop food; point at one for its name; tap it for notes.'});
 Object.assign(S.th,{share:'แชร์ช่วงเวลานี้',snd:'เสียง',snd_on:'เปิดเสียงอยู่',share_text:'เครื่องที่เข้ามาหา motdang.net วาดเป็นปลา: {d} เวลา {t} มี {n} ตัวในตู้',share_fed:'ฉันให้อาหารไป {n} ตัว',share_done:'บันทึกภาพแล้ว คัดลอกลิงก์ช่วงเวลานี้แล้ว',share_saved:'บันทึกภาพแล้ว',pc_sub:'ปลาแต่ละตัวคือเครื่องที่เข้ามาหา motdang.net',pc_fed:'ให้อาหารด้วยมือ: {n}',fed:'คุณให้อาหารไป {n}',
-calm_key:'9 ธ.ค. ความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อให้อาหาร',key_calm:'วันล่าสุด 9 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อโปรยอาหาร ชี้ที่ปลาเพื่อดูชื่อ แตะปลาเพื่ออ่านบันทึก'});
-Object.assign(S.my,{share:'ဤအခိုက်ကို မျှဝေရန်',snd:'အသံ',snd_on:'အသံဖွင့်ထား',share_text:'motdang.net ကို လာသော စက်များ ငါးအဖြစ်- {d}၊ {t}၊ ကန်ထဲတွင် {n}။',share_fed:'ကျွန်ုပ် {n} ကောင်ကို အစာကျွေးခဲ့သည်။',share_done:'ပုံသိမ်းပြီး။ ဤအခိုက်၏ လင့်ခ် ကူးယူပြီး။',share_saved:'ပုံသိမ်းပြီး။',pc_sub:'ငါးတစ်ကောင်စီသည် motdang.net ကို လာသော စက်တစ်ခု။',pc_fed:'လက်ဖြင့် ကျွေး- {n}',fed:'သင် {n} ကောင် ကျွေးပြီး',
-calm_key:'ဒီ ၉၊ တကယ့်အမြန်နှုန်း၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာကျွေးရန် ရေကို ထိပါ။',key_calm:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာချရန် ရေကို ထိပါ၊ အမည်သိရန် ငါးကို ညွှန်ပါ၊ မှတ်စုဖတ်ရန် ငါးကို ထိပါ။'});
+calm_key:'9 ธ.ค. ความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ สัตว์หนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อให้อาหาร',key_calm:'วันล่าสุด 9 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ สัตว์หนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อโปรยอาหาร ชี้ที่ปลาเพื่อดูชื่อ แตะปลาเพื่ออ่านบันทึก'});
+Object.assign(S.my,{share:'ဤအခိုက်ကို မျှဝေရန်',snd:'အသံ',snd_on:'အသံဖွင့်ထား',share_text:'motdang.net ကို လာသော စက်များ ငါးအဖြစ်- {d}၊ {t}၊ ကန်ထဲတွင် {n}။',share_fed:'ကျွန်ုပ် {n} ကောင်ကို အစာကျွေးခဲ့သည်။',share_done:'ပုံသိမ်းပြီး။ ဤအခိုက်၏ လင့်ခ် ကူးယူပြီး။',share_saved:'ပုံသိမ်းပြီး။',pc_sub:'သတ္တဝါတစ်ကောင်စီသည် motdang.net ကို လာသော စက်တစ်ခု။',pc_fed:'လက်ဖြင့် ကျွေး- {n}',fed:'သင် {n} ကောင် ကျွေးပြီး',
+calm_key:'ဒီ ၉၊ တကယ့်အမြန်နှုန်း၊ ချင်းမိုင်တွင် ယခုနာရီ။ သတ္တဝါတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာကျွေးရန် ရေကို ထိပါ။',key_calm:'နောက်ဆုံးရက် ဒီ ၉၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ သတ္တဝါတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာချရန် ရေကို ထိပါ၊ အမည်သိရန် ငါးကို ညွှန်ပါ၊ မှတ်စုဖတ်ရန် ငါးကို ထိပါ။'});
 Object.assign(S.en,{l_1130:'30 Nov · Amsterdam swarm',d_1130:'{n} requests. At 09:37 one minute brought 1,608 from callers with no name, all answered in Amsterdam.',l_1209:'9 Dec',l_1210:'10 Dec · latest',d_1210:'The newest day: {n} requests. Search pages are still missing from the data.',
-calm_key:'10 Dec at real speed, at this hour in Chiang Mai. One fish is one request. Tap the water to feed them.',key_calm:'The latest day, 10 Dec, at real speed, at this hour in Chiang Mai. One fish is one request. Tap the water to drop food; point at a fish for its name; tap a fish for notes.',
-key_none:'Cities are recorded from 26 Nov. This day has none.',key_colo:'Each ring is a city: the Cloudflare data centre that answered, usually the one nearest the caller, split by caller for this hour. Sparks fly to Chiang Mai with each fish. Night is shaded. Gold diamonds: people’s visits that week, by country, from the visit counter.'});
+calm_key:'10 Dec at real speed, at this hour in Chiang Mai. One animal is one request. Tap the water to feed them.',key_calm:'The latest day, 10 Dec, at real speed, at this hour in Chiang Mai. One animal is one request. Tap the water to drop food; point at one for its name; tap it for notes.',
+key_none:'Cities are recorded from 26 Nov. This day has none.',key_colo:'Each ring is a city: the Cloudflare data centre that answered, usually the one nearest the caller, split by caller for this hour. Sparks fly to Chiang Mai with each arrival. Night is shaded. Gold diamonds: people’s visits that week, by country, from the visit counter.'});
 Object.assign(S.th,{l_1130:'30 พ.ย. · ฝูงอัมสเตอร์ดัม',d_1130:'ทั้งวัน {n} คำขอ เวลา 09:37 น. นาทีเดียวมา 1,608 คำขอจากผู้ขอที่ไม่บอกชื่อ ตอบที่อัมสเตอร์ดัมทั้งหมด',l_1209:'9 ธ.ค.',l_1210:'10 ธ.ค. · ล่าสุด',d_1210:'วันล่าสุด: {n} คำขอ หน้าค้นหายังไม่อยู่ในข้อมูล',
-calm_key:'10 ธ.ค. ความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อให้อาหาร',key_calm:'วันล่าสุด 10 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ ปลาหนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อโปรยอาหาร ชี้ที่ปลาเพื่อดูชื่อ แตะปลาเพื่ออ่านบันทึก',
-key_none:'มีบันทึกเมืองตั้งแต่ 26 พ.ย. วันนี้ไม่มี',key_colo:'วงแหวนแต่ละวงคือเมือง: ศูนย์ข้อมูล Cloudflare ที่ตอบคำขอ มักเป็นแห่งที่ใกล้ผู้ขอที่สุด แบ่งตามผู้ขอในชั่วโมงนี้ ประกายบินไปเชียงใหม่พร้อมปลาแต่ละตัว ส่วนที่แรเงาคือกลางคืน รูปเพชรสีทอง: การเข้าชมของคนในสัปดาห์นั้น แยกตามประเทศ จากตัวนับ'});
+calm_key:'10 ธ.ค. ความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ สัตว์หนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อให้อาหาร',key_calm:'วันล่าสุด 10 ธ.ค. ด้วยความเร็วจริง ตรงกับเวลานี้ที่เชียงใหม่ สัตว์หนึ่งตัวคือหนึ่งคำขอ แตะน้ำเพื่อโปรยอาหาร ชี้ที่ปลาเพื่อดูชื่อ แตะปลาเพื่ออ่านบันทึก',
+key_none:'มีบันทึกเมืองตั้งแต่ 26 พ.ย. วันนี้ไม่มี',key_colo:'วงแหวนแต่ละวงคือเมือง: ศูนย์ข้อมูล Cloudflare ที่ตอบคำขอ มักเป็นแห่งที่ใกล้ผู้ขอที่สุด แบ่งตามผู้ขอในชั่วโมงนี้ ประกายบินไปเชียงใหม่พร้อมสัตว์แต่ละตัว ส่วนที่แรเงาคือกลางคืน รูปเพชรสีทอง: การเข้าชมของคนในสัปดาห์นั้น แยกตามประเทศ จากตัวนับ'});
 Object.assign(S.my,{l_1130:'နို ၃၀ · အမ်စတာဒမ် အုပ်စု',d_1130:'တစ်နေ့လုံး တောင်းဆိုမှု {n}။ ၀၉:၃၇ တွင် တစ်မိနစ်အတွင်း အမည်မဲ့ တောင်းဆိုသူများထံမှ ၁,၆၀၈ ခု၊ အားလုံး အမ်စတာဒမ်တွင် တုံ့ပြန်။',l_1209:'ဒီ ၉',l_1210:'ဒီ ၁၀ · နောက်ဆုံး',d_1210:'နောက်ဆုံးရက်- တောင်းဆိုမှု {n}။ ရှာဖွေရေးစာမျက်နှာများ ဒေတာတွင် မပါသေးပါ။',
-calm_key:'ဒီ ၁၀၊ တကယ့်အမြန်နှုန်း၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာကျွေးရန် ရေကို ထိပါ။',key_calm:'နောက်ဆုံးရက် ဒီ ၁၀၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ ငါးတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာချရန် ရေကို ထိပါ၊ အမည်သိရန် ငါးကို ညွှန်ပါ၊ မှတ်စုဖတ်ရန် ငါးကို ထိပါ။',
+calm_key:'ဒီ ၁၀၊ တကယ့်အမြန်နှုန်း၊ ချင်းမိုင်တွင် ယခုနာရီ။ သတ္တဝါတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာကျွေးရန် ရေကို ထိပါ။',key_calm:'နောက်ဆုံးရက် ဒီ ၁၀၊ တကယ့်အမြန်နှုန်းဖြင့်၊ ချင်းမိုင်တွင် ယခုနာရီ။ သတ္တဝါတစ်ကောင်သည် တောင်းဆိုမှုတစ်ခု။ အစာချရန် ရေကို ထိပါ၊ အမည်သိရန် ငါးကို ညွှန်ပါ၊ မှတ်စုဖတ်ရန် ငါးကို ထိပါ။',
 key_none:'မြို့များကို နိုဝင်ဘာ ၂၆ မှ မှတ်တမ်းတင်သည်။ ဤနေ့တွင် မရှိပါ။'});
 
 Object.assign(S.en,{mH:'Serving cities',key_colo:'Cloudflare serving centres, not caller origins. Rings estimate hourly requests from the recorded top-four city shares. Gold diamonds: separate weekly human visits by country.',p_hour:'Estimated requests this hour',p_day:'Estimated requests this day'});
@@ -485,7 +485,7 @@ function tSize(){const r=tank.getBoundingClientRect();DPR=Math.min(devicePixelRa
 function spawn(sp,h,i){const sh=feedShare(sp,h);let r=Math.random(),f=0;for(;f<5;f++)if((r-=sh[f])<=0)break;
  const M=ETH[sp],start=runStarts(sp)[i];let e=RP.ent[sp];if(!e||e.start!==start||i-e.i>Math.max(1,Math.round(1+M.cohesion*5)))e=RP.ent[sp]={i,start,side:Math.random()<.5?-1:1,y:.14+Math.random()*.5};
  const big=rday().mins[sp][i]>=300,tx=feedX(f)+(Math.random()-.5)*Math.min(70,TW/10);
- CR.push({sp,x:(e.side<0?-20:TW+20)-e.side*Math.random()*(12+70*(1-M.cohesion)),y:TH*e.y+(Math.random()-.5)*Math.min(big?50:90,TH*.16)*(1.15-M.cohesion*.96),vx:-e.side*2,vy:0,ph:Math.random()*6.28,wa:Math.random()*6.28,a:1,f,tx,ty:TH-91-Math.random()*14,st:'in',deny:f===0&&Math.random()<payShare(sp,h),fast:(big?1.28:1)*M.pace,cohort:start,lane:TH*e.y,sz:BODY[sp].sz*(.88+Math.random()*.24)});
+ CR.push({sp,x:(e.side<0?-20:TW+20)-e.side*Math.random()*(12+70*(1-M.cohesion)),y:TH*e.y+(Math.random()-.5)*Math.min(big?50:90,TH*.16)*(1.15-M.cohesion*.96),vx:-e.side*2,vy:0,ph:Math.random()*6.28,wa:Math.random()*6.28,a:1,f,tx,ty:TH-91-Math.random()*14,st:'in',deny:f===0&&Math.random()<payShare(sp,h),fast:(big?1.28:1)*M.pace,cohort:start,lane:TH*e.y,hash:Math.random(),sz:BODY[sp].sz*(.88+Math.random()*.24)});
  if(!PREFILL)chime(sp)}
 function tick(dt){RP.glowF=RP.glowF.map(g=>g*Math.pow(.25,dt));if(!RP.run||RM)return;const R=rday(),rate=rateNow(),unit=unitNow(),m0=RP.m,m1=Math.min(1440,m0+dt*rate);
  for(let i=Math.floor(m0);i<m1&&i<1440;i++){const part=Math.min(m1,i+1)-Math.max(m0,i),h=Math.floor(i/60);
@@ -496,15 +496,15 @@ function tick(dt){RP.glowF=RP.glowF.map(g=>g*Math.pow(.25,dt));if(!RP.run||RM)re
 function update(dt){tick(dt);const k=RM?0:dt*60*(RP.calm?.55:1),SC={};for(const c of CR)if(c.st==='in'&&!c.pel){const key=c.sp+"|"+c.cohort;const s=SC[key]||(SC[key]={x:0,y:0,vx:0,vy:0,n:0});s.x+=c.x;s.y+=c.y;s.vx+=c.vx;s.vy+=c.vy;s.n++}
  for(const c of CR){let ax=0,ay=0;const M=ETH[c.sp];c.wa+=dt*(.45+M.rare*1.8);ax+=Math.cos(c.wa)*.055*M.wander;ay+=Math.sin(c.wa)*.075*M.wander;if(c.st==='in'&&!c.pel)ay+=(c.lane-c.y)*.0008*M.p*M.p;
   const sc=SC[c.sp+"|"+c.cohort];if(sc&&sc.n>1&&c.st==='in'&&!c.pel){const w=M.cohesion;ax+=((sc.x/sc.n-c.x)*.0012+(sc.vx/sc.n-c.vx)*.05)*w;ay+=((sc.y/sc.n-c.y)*.0012+(sc.vy/sc.n-c.vy)*.05)*w}
-  if(c.pel){const p=c.pel,dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy)+.01;ax+=dx/d*.22-c.vx*.03;ay+=dy/d*.22-c.vy*.03;if(p.gone||!PEL.includes(p))c.pel=null;else if(d<11){p.gone=1;c.pel=null;gulp(c,p)}}
+  if(c.pel){const p=c.pel,dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy)+.01;ax+=dx/d*.22-c.vx*.03;ay+=dy/d*.22-c.vy*.03;if(p.gone||!PEL.includes(p))c.pel=null;else if(d<11||walks(KIND[c.sp])&&Math.abs(dx)<14){p.gone=1;c.pel=null;gulp(c,p)}}
   else if(c.st==='in'){const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy)+.01;ax+=dx/d*.14*c.fast-c.vx*.02;ay+=dy/d*.14*c.fast-c.vy*.02;
-   if(c.deny&&c.y>c.ty-70&&Math.abs(dx)<40){c.st='out';c.vy=-2.2;c.vx=(c.x<TW/2?-1:1)*1.4;if(SPARKS.length<300)for(let j=0;j<4;j++)SPARKS.push({x:c.x,y:c.y+6,vx:(Math.random()-.5)*1.6,vy:-Math.random()*1.2,l:1})}
-   else if(d<12){c.st='eat';c.et=RP.calm?4+Math.random()*4:.5+Math.random()*.4;RP.glowF[c.f]=Math.min(6,RP.glowF[c.f]+.35);if(Math.random()<.5)bub(c.x,c.y-6,2)}}
+   if(c.deny&&c.y>c.ty-70&&Math.abs(dx)<(walks(KIND[c.sp])?22:40)){c.st='out';c.vy=-2.2;c.vx=(c.x<TW/2?-1:1)*1.4;if(SPARKS.length<300)for(let j=0;j<4;j++)SPARKS.push({x:c.x,y:c.y+6,vx:(Math.random()-.5)*1.6,vy:-Math.random()*1.2,l:1})}
+   else if(d<12||walks(KIND[c.sp])&&Math.abs(dx)<9){c.st='eat';c.et=RP.calm?4+Math.random()*4:.5+Math.random()*.4;RP.glowF[c.f]=Math.min(6,RP.glowF[c.f]+.35);if(Math.random()<.5)bub(c.x,c.y-6,2)}}
   else if(c.st==='eat'){c.et-=dt;ax+=(c.tx-c.x)*.01-c.vx*.15;ay+=(c.ty-c.y)*.01-c.vy*.15;if(c.et<=0)c.st='out'}
   else{if(!c.exit)c.exit=c.x<TW/2?-1:1;ax+=c.exit*.14;ay-=.01}
   if(PTR.on){const dx=c.x-PTR.x,dy=c.y-PTR.y,d2=dx*dx+dy*dy;if(d2<12100){const d=Math.sqrt(d2)+1;ax+=dx/d*.45*(1-d/110);ay+=dy/d*.45*(1-d/110)}}
   c.vx+=ax*k;c.vy+=ay*k;const sp=Math.hypot(c.vx,c.vy)||.01,mx=(c.st==='out'?4.5:3.2)*c.fast,mn=.6;if(sp>mx){c.vx*=mx/sp;c.vy*=mx/sp}else if(sp<mn){c.vx*=mn/sp;c.vy*=mn/sp}
-  c.x+=c.vx*k;c.y+=c.vy*k;c.ph+=dt*(2.5+sp*2.5)*M.beat*(RM?0:1)}
+  if(walks(KIND[c.sp])){if(!c.down){c.down=1;c.y=TH}c.vy=0;c.x+=c.vx*k*.75;c.y+=(sandAt(c.x)-(RP.calm?52:38)*c.sz*FS*.30-c.hash*26-c.y)*Math.min(1,k*.12)}else{c.x+=c.vx*k;c.y+=c.vy*k}c.ph+=dt*(2.5+sp*2.5)*M.beat*(RM?0:1)}
  CR=CR.filter(c=>{const k=!(c.st==='out'&&(c.x<-60||c.x>TW+60));if(!k)c.gone=1;return k});
  SPARKS.forEach(p=>{p.x+=p.vx*k;p.y+=p.vy*k;p.l-=dt*1.3});SPARKS=SPARKS.filter(p=>p.l>0);RIP.forEach(r=>r.l-=dt*1.3);RIP=RIP.filter(r=>r.l>0);
  pellets(k,dt);
@@ -527,7 +527,7 @@ function paint(time){beats();const T=RM?0:time,[top,bot,light]=water(),g=tc;g.se
  g.fillStyle='#cfeeff';MOTES.forEach(m=>{g.globalAlpha=m.o*(.6+.4*light);g.beginPath();g.arc(m.x,m.y,m.r,0,6.283);g.fill()});g.globalAlpha=1;
  drawPel(g,T);if(globalThis.ecReady)ecPaths(g,T);
  const dim=c=>((FOCUS&&c.sp!==FOCUS)||(SEL&&c.sp!==SEL)?.13:1)*cityDim(c.sp)*(globalThis.ecReady?ecFoodDim(c.sp):1);
- for(const c of CR){const a=Math.max(0,c.a)*dim(c);if(a<=0)continue;const Lt=(RP.calm?52:38)*c.sz*FS;g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=a*((SEL||FOCUS)===c.sp?.45:.12);g.drawImage(glow(col(c.sp)),c.x-Lt*.7,c.y-Lt*.7,Lt*1.4,Lt*1.4);g.globalCompositeOperation='source-over';tankFish(g,c.x,c.y,Math.atan2(c.vy,c.vx),Lt,c.sp,a,c.ph,T)}
+ for(const c of CR){const a=Math.max(0,c.a)*dim(c);if(a<=0)continue;const Lt=(RP.calm?52:38)*c.sz*FS;g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=a*((SEL||FOCUS)===c.sp?.45:.12)/(1+CR.length/60);g.drawImage(glow(col(c.sp)),c.x-Lt*.7,c.y-Lt*.7,Lt*1.4,Lt*1.4);g.globalCompositeOperation='source-over';tankFish(g,c.x,c.y,Math.atan2(c.vy,c.vx),Lt,c.sp,a,c.ph,T)}
  drawBub(g);tags(g,time);
  g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='lighter';SPARKS.forEach(p=>{g.globalAlpha=p.l*.9;g.drawImage(glow(p.c||'#ff6b6b'),p.x-8,p.y-8,16,16)});g.globalCompositeOperation='source-over';
  RIP.forEach(r=>{g.globalAlpha=r.l*.5;g.strokeStyle='#cfefff';g.lineWidth=1.2;g.beginPath();g.arc(r.x,r.y,(1-r.l)*60+4,0,6.283);g.stroke()});g.globalAlpha=1;weed(false);
@@ -552,7 +552,7 @@ function dayChips(){$('days').innerHTML=`<button class="chip" type="button" id="
 function setDay(d,go){RP.day=d;RP.acc={};RP.ent={};prepDay();seek(d==='2026-10-02'?21*60+5:d==='2026-09-11'?11*60:d==='2026-11-30'?9*60+30:0);dayChips();card();mapDay();say(s('d_'+d.slice(5).replace('-',''),{n:N(rday().total)}));if(go&&!RM)RP.run=true;hud()}
 
 /* ---------- legend ---------- */
-function legend(){$('lgHint').textContent=s('lg_hint');$('legend').setAttribute('aria-label',s('lg_h'));$('cenH').textContent=s('cen_h');
+function legend(){$('lgHint').textContent=s('lg_hint');$('castKey').textContent=s('cast_k');$('legend').setAttribute('aria-label',s('lg_h'));$('cenH').textContent=s('cen_h');
  $('legend').innerHTML=FAMS.map(f=>SPS.filter(sp=>fam(sp)===f).sort((a,b)=>VK.guide[b].n-VK.guide[a].n).map(sp=>`<button class="who" type="button" aria-pressed="${FOCUS===sp}" data-s="${esc(sp)}"><canvas aria-hidden="true"></canvas><span class="nm">${esc(spName(sp))}<small>${esc(spOwner(sp))}</small></span><span class="v"></span><span class="b"><i style="background:${col(sp)}"></i></span></button>`).join('')).join('');census();
  $('legend').querySelectorAll('.who').forEach(b=>{icon(b.querySelector('canvas'),b.dataset.s);b.onclick=()=>focus(FOCUS===b.dataset.s?null:b.dataset.s)})}
 function focus(sp){FOCUS=sp;SEL=sp;card();document.body.classList.toggle('focus',!!sp);$('legend').querySelectorAll('.who').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===FOCUS));feedRow();clues();spark()}
@@ -607,7 +607,7 @@ function gulp(c,p){FED++;bub(p.x,p.y,5);RIP.push({x:p.x,y:p.y,l:.6});if(SPARKS.l
  chime(c.sp,true);try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(7)}catch(e){}}
 function pellets(k,dt){const ground=x=>sandAt(x)-4;
  for(const p of PEL){if(p.gone)continue;if(p.y<ground(p.x)){p.y+=p.vy*k;p.x+=Math.sin(p.ph+p.y*.05)*.25*k}else{p.land+=dt;if(p.land>12)p.gone=1}
-  if(!p.taker||p.taker.gone||p.taker.pel!==p){let b=null,bd=300*300;for(const c of CR){if(c.pel||c.st==='out')continue;const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;b=c}}if(b){b.pel=p;p.taker=b}}}
+  if(!p.taker||p.taker.gone||p.taker.pel!==p){let b=null,bd=300*300;for(const c of CR){if(c.pel||c.st==='out')continue;const d=(c.x-p.x)**2+(c.y-p.y)**2;if(walks(KIND[c.sp])&&p.y<sandAt(p.x)-46)continue;if(d<bd){bd=d;b=c}}if(b){b.pel=p;p.taker=b}}}
  PEL=PEL.filter(p=>!p.gone);
  BUB.forEach(b=>{b.y-=b.vy*k;b.x+=Math.sin(b.ph+b.y*.06)*.35*k;b.l-=dt*.35});BUB=BUB.filter(b=>b.l>0&&b.y>-6)}
 function drawPel(g,T){g.setTransform(DPR,0,0,DPR,0,0);for(const p of PEL){g.globalCompositeOperation='lighter';g.globalAlpha=.55*Math.min(1,(12-p.land)/3);g.drawImage(glow('#ffd9a0'),p.x-9,p.y-9,18,18);g.globalCompositeOperation='source-over';g.globalAlpha=Math.min(1,(12-p.land)/3);g.fillStyle='#ffe7bd';g.beginPath();g.arc(p.x,p.y,2.6,0,6.283);g.fill()}g.globalAlpha=1}
@@ -627,15 +627,15 @@ function fromHash(){const q=new URLSearchParams(location.hash.slice(1)),tm=x=>{c
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3200)}
 function inWater(){const now={};for(const c of CR)if(c.st!=='out')now[c.sp]=(now[c.sp]||0)+1;return now}
 function postcard(tank_=tank){const W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),k=Math.max(W/tank_.width,H/tank_.height),w=tank_.width*k,h=tank_.height*k;
- g.drawImage(tank_,(W-w)/2,(H-h)/2,w,h);let gr=g.createLinearGradient(0,0,0,200);gr.addColorStop(0,'rgba(2,10,16,.78)');gr.addColorStop(1,'rgba(2,10,16,0)');g.fillStyle=gr;g.fillRect(0,0,W,200);
- gr=g.createLinearGradient(0,H-230,0,H);gr.addColorStop(0,'rgba(2,10,16,0)');gr.addColorStop(1,'rgba(2,10,16,.88)');g.fillStyle=gr;g.fillRect(0,H-230,W,230);
+ g.fillStyle='#020a10';g.fillRect(0,0,W,H);g.drawImage(tank_,(W-w)/2,H-58-h,w,h);let gr=g.createLinearGradient(0,0,0,200);gr.addColorStop(0,'rgba(2,10,16,.78)');gr.addColorStop(1,'rgba(2,10,16,0)');g.fillStyle=gr;g.fillRect(0,0,W,200);
+ gr=g.createLinearGradient(0,H-118,0,H-58);gr.addColorStop(0,'rgba(2,10,16,0)');gr.addColorStop(1,'rgba(2,10,16,1)');g.fillStyle=gr;g.fillRect(0,H-118,W,61);
  const sans='system-ui,-apple-system,"Noto Sans Thai","Noto Sans Myanmar",sans-serif';g.textBaseline='alphabetic';g.fillStyle='#eafcff';g.font='300 64px Georgia,"Noto Serif Thai","Noto Serif Myanmar",serif';g.fillText(s('title'),50,92);
  g.font=`400 25px ${sans}`;g.fillStyle='#bfe0e6';g.fillText(s('pc_sub'),52,132);
- const now=inWater(),n=Object.values(now).reduce((a,b)=>a+b,0),u=unitNow();g.font=`600 34px ${sans}`;g.fillStyle='#fff';g.fillText(`${dfmt(RP.day,{weekday:'short',year:'numeric'})} · ${hm(RP.m)}`,50,H-118);
- g.font=`400 23px ${sans}`;g.fillStyle='#cfe6ea';g.fillText(`${s('here_n',{n})} · ${u===1?s('scale1'):s('scale',{n:N(u)})}`,52,H-82);
- let x=52;Object.entries(now).sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(([sp,m])=>{const t=`${spName(sp)} ${m}`;g.font=`500 21px ${sans}`;const tw=g.measureText(t).width;if(x+tw+40>W-330)return;g.fillStyle=col(sp);g.beginPath();g.arc(x+7,H-42,7,0,6.283);g.fill();g.fillStyle='#eaf7f9';g.fillText(t,x+20,H-35);x+=tw+44});
- g.textAlign='right';g.font=`400 20px ${sans}`;g.fillStyle='#9fc0c8';g.fillText('nanobotco.github.io/machine-aquarium',W-48,H-35);
- if(FED){const t=s('pc_fed',{n:N(FED)});g.font=`600 22px ${sans}`;const tw=g.measureText(t).width;g.fillStyle='rgba(255,231,189,.16)';g.strokeStyle='#ffe7bd';g.beginPath();g.roundRect?g.roundRect(W-tw-82,52,tw+34,44,22):g.rect(W-tw-82,52,tw+34,44);g.fill();g.stroke();g.fillStyle='#ffe7bd';g.fillText(t,W-65,82)}
+ const now=inWater(),n=Object.values(now).reduce((a,b)=>a+b,0),u=unitNow();g.textAlign='right';g.font=`600 28px ${sans}`;g.fillStyle='#fff';g.fillText(`${dfmt(RP.day,{weekday:'short',year:'numeric'})} · ${hm(RP.m)}`,W-48,88);
+ g.font=`400 20px ${sans}`;g.fillStyle='#cfe6ea';g.fillText(`${s('here_n',{n})} · ${u===1?s('scale1'):s('scale',{n:N(u)})}`,W-48,120);g.textAlign='left';
+ let x=52;Object.entries(now).sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(([sp,m])=>{const t=`${spName(sp)} ${m}`;g.font=`500 21px ${sans}`;const tw=g.measureText(t).width;if(x+tw+40>W-440)return;g.fillStyle=col(sp);g.beginPath();g.arc(x+7,H-32,7,0,6.283);g.fill();g.fillStyle='#eaf7f9';g.fillText(t,x+20,H-25);x+=tw+44});
+ g.textAlign='right';g.font=`400 20px ${sans}`;g.fillStyle='#9fc0c8';g.fillText('nanobotco.github.io/machine-aquarium',W-48,H-25);
+ if(FED){const t=s('pc_fed',{n:N(FED)});g.font=`600 22px ${sans}`;const tw=g.measureText(t).width;g.fillStyle='rgba(255,231,189,.16)';g.strokeStyle='#ffe7bd';g.beginPath();g.roundRect?g.roundRect(W-tw-82,140,tw+34,44,22):g.rect(W-tw-82,140,tw+34,44);g.fill();g.stroke();g.fillStyle='#ffe7bd';g.fillText(t,W-65,170)}
  g.textAlign='left';return c}
 async function share(){const url=location.origin+location.pathname+'#'+hashNow(),n=Object.values(inWater()).reduce((a,b)=>a+b,0),text=s('share_text',{d:dfmt(RP.day),t:hm(RP.m),n})+(FED?' '+s('share_fed',{n:N(FED)}):'');
  const pic=globalThis.SEA&&SEA.on?await SEA.shot():tank,blob=await new Promise(r=>postcard(pic).toBlob(r,'image/png'));const file=new File([blob],`machine-aquarium-${RP.day}-${hm(RP.m).replace(':','')}.png`,{type:'image/png'});
@@ -692,6 +692,15 @@ function placeCard(){const el=$('place');if(MSEL===null){el.hidden=true;return}l
 const P0=-.26,P1=.5,ux=u=>P0+(P1-P0)*u,MO={};
 const MARK={'GPTBot':'stripe','OAI-SearchBot':'spots','meta-externalagent':'bar','ClaudeBot':'chevron','Amazonbot':'saddle','Bytespider':'twobars','ExaSearchBot':'ocellus',
  'Googlebot':'belly','Applebot':'mask','SemrushBot':'dash','Chrome string, no Chrome':'collar','datacentre':'grid','headless':'membrane','rest':'none'};
+/* the cast: 10 lobster, 11 red crab, 12 spider crab, 13 decorator crab, 14 fiddler crab, 15 hermit crab, 16 turtle, 17 octopus, 18 nautilus, 19 siphonophore,
+   0 butterflyfish, 2 fish with no head, 4 sardines, 5 goatfish. rive/beasts.as and rive/shapes.as build them; sea/cast.webp is the same bodies, drawn flat by tools/cast.py */
+const KIND={GPTBot:10,ClaudeBot:11,Bytespider:12,'meta-externalagent':13,Amazonbot:14,'Chrome string, no Chrome':15,Googlebot:16,'OAI-SearchBot':17,Applebot:18,datacentre:19,headless:2,rest:4,SemrushBot:5,ExaSearchBot:0};
+const walks=k=>k>=10&&k<16;
+const CASTI=['GPTBot','meta-externalagent','ClaudeBot','Amazonbot','Bytespider','Chrome string, no Chrome','datacentre','ExaSearchBot','SemrushBot','Applebot','OAI-SearchBot','headless','Googlebot','rest'],CW=208,CH=130;
+const CAST=new Image();CAST.onload=()=>{SPRF={};SPRN=0;document.querySelectorAll('#legend .who').forEach(b=>icon(b.querySelector('canvas'),b.dataset.s));document.querySelectorAll('#guide canvas[data-s]').forEach(cv=>icon(cv,cv.dataset.s))};CAST.src='sea/cast.webp';
+const castOn=()=>CAST.complete&&CAST.naturalWidth>0;
+/* one moment of one body, w wide, in the middle of where g stands */
+function drawCast(g,sp,w,q){g.drawImage(CAST,(q&3)*CW,CASTI.indexOf(sp)*CH,CW,CH,-w/2,-w*CH/CW/2,w,w*CH/CW)}
 const SNOUT={ai:1.15,search:.7,costume:.85,rest:.8};
 /* search pages are not in the data after 7 Dec, 21:42 */
 const GAPD=new Set(['2026-12-07','2026-12-08','2026-12-09','2026-12-10']),GAP_ALL='2026-12-08';
@@ -794,15 +803,18 @@ function drawFish(g,x,y,ang,Lt,sp,a,ph,T,o){const M=morph(sp),d=g._d||1,lod=o&&o
  g.globalAlpha=1}
 /* tank fish: the lod-0 drawing cached as small sprites, nine tail positions each */
 let SPRF={},SPRN=0;
+function castSprite(sp,w,q){const k=sp+'|c'+w+'|'+q;let c=SPRF[k];if(c)return c;if(++SPRN>900){SPRF={};SPRN=1}c=document.createElement('canvas');c.width=w;c.height=Math.ceil(w*CH/CW);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.translate(w/2,c.height/2);drawCast(g,sp,w,q);return SPRF[k]=c}
 function fishSprite(sp,Lt,d,q){const lod=Lt>=30?1:0,key=sp+'|'+Math.round(Lt*d*2)+'|'+q;let c=SPRF[key];if(c)return c;if(++SPRN>900){SPRF={};SPRN=1}
  const M=morph(sp),W=Math.ceil(Lt*d*1.08)+6,H=Math.ceil(Lt*d*(2*Math.max(M.h*1.8,M.h*1.15+.03,.09)+.12))+6;c=document.createElement('canvas');c.width=W;c.height=H;
  const g=c.getContext('2d');g._d=1;drawFish(g,W/2,H/2,0,Lt*d,sp,1,Math.asin(q/4),0,{lod,still:1,tank:1,dpx:d});c.lod=lod;return SPRF[key]=c}
 /* the heart of each tank fish beats with its caller's requests this minute, against that caller's busiest minute of the day */
-function tankFish(g,x,y,ang,Lt,sp,a,ph,T){const d=g._d||1,q=Math.round(Math.sin(ph)*4),S=fishSprite(sp,Lt,d,q),M=morph(sp),co=Math.cos(ang),si=Math.sin(ang),fl=co<0;
+function tankFish(g,x,y,ang,Lt,sp,a,ph,T){if(castOn()){const d=g._d||1,k=KIND[sp],fl=Math.cos(ang)<0,t=walks(k)?0:Math.max(-.6,Math.min(.6,Math.asin(Math.sin(ang))))*(k===18||k===19?.3:1),c=castSprite(sp,Math.round(Lt*d*1.3/4)*4,Math.floor((ph/1.571)%4+4)%4),co=Math.cos(t),si=Math.sin(t);
+  g.globalAlpha=a;g.setTransform(fl?-co:co,si,fl?si:-si,co,d*x,d*(y-(walks(k)?Math.abs(Math.sin(ph))*Lt*.02:0)));g.drawImage(c,-c.width/2,-c.height/2);return}
+ const d=g._d||1,q=Math.round(Math.sin(ph)*4),S=fishSprite(sp,Lt,d,q),M=morph(sp),co=Math.cos(ang),si=Math.sin(ang),fl=co<0;
  let al=a;if(M.shim)al*=.82+.18*Math.sin(T*2.2+ph*.3);g.globalAlpha=al;fl?g.setTransform(co,si,si,-co,d*x,d*y):g.setTransform(co,si,-si,co,d*x,d*y);g.drawImage(S,-S.width/2,-S.height/2);
  if(!S.lod)return;const k=RP.beat?RP.beat[sp]||0:0;if(!k)return;const s=Lt*d,[hx,hy,hr]=M.heart,b=RM?0:Math.pow(Math.max(0,Math.sin(T*2*Math.PI*1.1+ph*.2)),3);
  fl?g.setTransform(co*s,si*s,si*s,-co*s,d*x,d*y):g.setTransform(co*s,si*s,-si*s,co*s,d*x,d*y);g.fillStyle='#fff6ea';g.globalAlpha=al*(.35+.65*k)*(.6+.4*b);g.beginPath();g.arc(hx,hy,hr*(.7+.5*k*b),0,6.283);g.fill()}
-function icon(cv,sp){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect(),w=r.width||30,h=r.height||16;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g._d=d;drawFish(g,w/2,h/2,0,w*.94,sp,1,.6,1,{lod:0});g.setTransform(1,0,0,1,0,0)}
+function icon(cv,sp){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect(),w=r.width||30,h=r.height||16;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g._d=d;if(castOn()){g.imageSmoothingQuality='high';g.setTransform(d,0,0,d,w/2*d,h/2*d);drawCast(g,sp,Math.min(w,h*CW/CH),0)}else drawFish(g,w/2,h/2,0,w*.94,sp,1,.6,1,{lod:0});g.setTransform(1,0,0,1,0,0)}
 
 /* which organ a point on the specimen is nearest */
 function organAt(sp,x,y){const M=morph(sp),u=Math.max(0,Math.min(1,(x-P0)/(P1-P0))),fu=M.f(u),[hx,hy,hr]=M.heart;
@@ -812,10 +824,10 @@ function organAt(sp,x,y){const M=morph(sp),u=Math.max(0,Math.min(1,(x-P0)/(P1-P0
 /* ---------- the specimen: the selected caller under the glass ---------- */
 const ORG=['gut','spine','fin','heart','tail','notes'];let LENS=null,SPX=null;
 function card(){const el=$('card');$('tankBox').classList.toggle('picked',!!SEL);if(!SEL){el.hidden=true;LENS=null;return}const sp=SEL,g=VK.guide[sp];
- el.innerHTML=`<button class="x" type="button" aria-label="${esc(s('close'))}">×</button><div class="cn"><i style="background:${col(sp)}"></i><span>${esc(spName(sp))} <small>${esc(spOwner(sp))}</small></span></div>
+ el.innerHTML=`<button class="x" type="button" aria-label="${esc(s('close'))}">×</button><div class="cn"><i style="background:${col(sp)}"></i><span>${esc(spName(sp))} <small>${esc(spOwner(sp))}</small></span></div><p class="an"><b>${esc(animal(sp))}.</b> ${esc(castLine(sp))}</p>
  <canvas class="spec" role="img" aria-label="${esc(spName(sp))}"></canvas>
  <div class="rd"><div><b data-k="now"></b><span data-k="nowl"></span></div><div><b data-k="far"></b><span data-k="farl"></span></div><div><b>${g.active}%</b><span>${esc(s('sp_pres'))}</span></div></div>
- <div class="organs" role="group">${ORG.map(k=>`<button type="button" data-o="${k}" aria-pressed="${LENS===k}">${esc(s('an_'+k))}</button>`).join('')}</div><div class="lens"></div>`;
+ <div class="organs" role="group">${ORG.map(k=>`<button type="button" data-o="${k}" aria-pressed="${LENS===k}">${esc(part(sp,k))}</button>`).join('')}</div><div class="lens"></div>`;
  el.hidden=false;el.querySelector('.x').onclick=()=>focus(null);
  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>lens(LENS===b.dataset.o?null:b.dataset.o));
  const cv=el.querySelector('canvas.spec');cv.onclick=e=>{if(!SPX)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-SPX.cx)/SPX.Lt,y=(e.clientY-r.top-SPX.cy)/SPX.Lt;const o=organAt(sp,x,y);if(o)lens(LENS===o?null:o)};
@@ -828,6 +840,7 @@ function cardTick(){const el=$('card');if(el.hidden||!SEL)return;const sp=SEL,mi
 function specFrame(T){const el=$('card');if(el.hidden||!SEL)return;const cv=el.querySelector('canvas.spec');if(!cv)return;const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();if(!r.width)return;
  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
  const g=cv.getContext('2d');g._d=d;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);const sp=SEL,M=morph(sp),W=r.width,H=r.height,Lt=Math.min(W*.92,(H-10)/(2.9*M.h+.02)),cx=W/2,cy=H/2+Lt*M.h*.32;
+ if(castOn()){SPX=null;const q=RM?0:Math.floor(T*3)%4,w=Math.min(W*.96,H*CW/CH*.98);g.imageSmoothingQuality='high';g.setTransform(d,0,0,d,W/2*d,H/2*d);drawCast(g,sp,w,q);g.setTransform(1,0,0,1,0,0);return}
  SPX={cx,cy,Lt};const R=rday(),mi=Math.min(1439,Math.floor(RP.m));
  drawFish(g,cx,cy,0,Lt,sp,1,0,T,{lod:2,now:R.mins[sp][mi],ref:Math.max(...R.mins[sp]),hi:LENS,day:RP.day,hour:Math.min(23,Math.floor(RP.m/60)),T:RM?0:T});g.setTransform(1,0,0,1,0,0)}
 
@@ -840,13 +853,13 @@ function lensHTML(k){if(!k)return `<p class="quiet">${esc(s('an_hint'))}</p>`;co
  if(k==='gut'){const all=morph(sp).gut,ta=all.reduce((a,b)=>a+b,0)||1,day=gut6(R.diet[sp].reduce((a,row)=>a.map((v,i)=>v+row[i]),new Array(VK.foods.length).fill(0))),td=day.reduce((a,b)=>a+b,0),miss=RP.day>=GAP_ALL;
   return `<p>${esc(s('gut_k'))}</p><table class="gutt"><thead><tr><th></th><th>${esc(s('gut_93'))}</th><th>${esc(dfmt(RP.day))}</th></tr></thead><tbody>${FEED.map((f,i)=>`<tr><td>${PATSVG(i)} ${esc(s('f_'+f))}</td><td>${N(all[i])} <span class="quiet">${(100*all[i]/ta).toFixed(all[i]&&all[i]/ta<.01?1:0)}%</span></td><td>${i===0&&miss?`<span class="quiet">${esc(s('gut_miss'))}</span>`:N(day[i])}</td></tr>`).join('')}
   <tr class="tot"><td>${esc(s('gut_tot'))}</td><td>${N(ta)}</td><td>${N(td)}</td></tr></tbody></table><p class="quiet">${esc(s('gut_note'))}</p>`}
- if(k==='spine'){const ds=g.daily,mx=Math.max(...ds,1),W=ds.length*3;return `<svg viewBox="0 0 ${W} 64" preserveAspectRatio="none" style="height:64px" role="img" aria-label="${esc(s('an_spine'))}">${ds.map((v,i)=>{const hh=Math.max(v?1:0,62*v/mx),cur=DAYS[i]===RP.day,gp=GAPD.has(DAYS[i]);return `<rect x="${i*3}" y="${(63-hh).toFixed(1)}" width="2.3" height="${hh.toFixed(1)}" fill="${cur?'#fff':gp?'none':c}" ${gp&&!cur?`stroke="${c}" stroke-width=".6"`:''}><title>${DAYS[i]}: ${N(v)}</title></rect>`}).join('')}</svg>
-  <div class="sends"><span>${esc(dfmt(DAYS[0]))}</span><span>${esc(N(mx))} ${esc(s('mx'))}</span><span>${esc(dfmt(DAYS.at(-1)))}</span></div><p>${esc(s('spine_k'))}</p>`}
- if(k==='fin'){const hs=g.hours,mx=Math.max(...hs,1),bh=hs.indexOf(mx);return `<svg viewBox="0 0 240 70" style="height:70px" role="img" aria-label="${esc(s('fin_k',{t:String(bh).padStart(2,'0')+':00'}))}">${hs.map((v,i)=>{const hh=Math.max(1,56*v/mx);return `<rect x="${i*10+1}" y="${(58-hh).toFixed(1)}" width="8" height="${hh.toFixed(1)}" rx="1.5" fill="${i===hr?'#fff':c}"><title>${String(i).padStart(2,'0')}:00 ${N(v)}</title></rect>`}).join('')}${[0,6,12,18].map(h=>`<text x="${h*10+1}" y="69" fill="#9fb6bc" font-size="9">${String(h).padStart(2,'0')}</text>`).join('')}</svg><p>${esc(s('fin_k',{t:String(bh).padStart(2,'0')+':00'}))}</p>`}
+ if(k==='spine'){const ds=g.daily,mx=Math.max(...ds,1),W=ds.length*3;return `<svg viewBox="0 0 ${W} 64" preserveAspectRatio="none" style="height:64px" role="img" aria-label="${esc(part(sp,'spine'))}">${ds.map((v,i)=>{const hh=Math.max(v?1:0,62*v/mx),cur=DAYS[i]===RP.day,gp=GAPD.has(DAYS[i]);return `<rect x="${i*3}" y="${(63-hh).toFixed(1)}" width="2.3" height="${hh.toFixed(1)}" fill="${cur?'#fff':gp?'none':c}" ${gp&&!cur?`stroke="${c}" stroke-width=".6"`:''}><title>${DAYS[i]}: ${N(v)}</title></rect>`}).join('')}</svg>
+  <div class="sends"><span>${esc(dfmt(DAYS[0]))}</span><span>${esc(N(mx))} ${esc(s('mx'))}</span><span>${esc(dfmt(DAYS.at(-1)))}</span></div><p>${esc(s(KIND[sp]<10?'spine_k':KIND[sp]===19?'thread_k':'band_k'))}</p>`}
+ if(k==='fin'){const hs=g.hours,mx=Math.max(...hs,1),bh=hs.indexOf(mx);return `<svg viewBox="0 0 240 70" style="height:70px" role="img" aria-label="${esc(s('fin_a',{t:String(bh).padStart(2,'0')+':00'}))}">${hs.map((v,i)=>{const hh=Math.max(1,56*v/mx);return `<rect x="${i*10+1}" y="${(58-hh).toFixed(1)}" width="8" height="${hh.toFixed(1)}" rx="1.5" fill="${i===hr?'#fff':c}"><title>${String(i).padStart(2,'0')}:00 ${N(v)}</title></rect>`}).join('')}${[0,6,12,18].map(h=>`<text x="${h*10+1}" y="69" fill="#9fb6bc" font-size="9">${String(h).padStart(2,'0')}</text>`).join('')}</svg><p>${esc(s(KIND[sp]<10?'fin_k':'hour_k',{u:unitOf(sp),t:String(bh).padStart(2,'0')+':00'}))}</p>`}
  if(k==='heart'){const a=R.mins[sp],ref=Math.max(...a,1),i0=Math.max(0,mi-59),seg=a.slice(i0,mi+1),n=a.reduce((x,y)=>x+y,0);return `<svg viewBox="0 0 240 60" style="height:60px" role="img" aria-label="${esc(s('an_heart'))}"><line x1="0" y1="58.5" x2="240" y2="58.5" stroke="#1f3a44"/>${seg.map((v,j)=>{const hh=v?Math.max(1,56*v/ref):0;return hh?`<rect x="${(j+(60-seg.length))*4}" y="${(58-hh).toFixed(1)}" width="3.2" height="${hh.toFixed(1)}" fill="${j===seg.length-1?'#fff':c}"><title>${hm(i0+j)} ${N(v)}</title></rect>`:''}).join('')}</svg>
   <p>${esc(a[mi]?s('heart_k',{a:hm(i0),b:hm(mi),m:N(ref),n:N(n)}):s('heart_none')+' '+s('heart_k',{a:hm(i0),b:hm(mi),m:N(ref),n:N(n)}))}</p>`}
- if(k==='tail'){const M=morph(sp),r=M.mean?g.peak_min/M.mean:0,[d,t]=g.peak_at.split(' ');return `<div class="tl"><div><b>${N(g.peak_min)}</b><span>${esc(s('tl_peak',{t:dfmt(d)+' '+t}))}</span></div><div><b>${M.mean<10?M.mean.toFixed(1):N(M.mean)}</b><span>${esc(s('tl_mean'))}</span></div><div><b>×${r<10?r.toFixed(1):N(r)}</b><span>${esc(s('tl_r'))}</span></div></div><p>${esc(s('tail_k'))}</p><p class="quiet">${esc(s('shape_k',{p:g.active}))}</p>`}
- if(k==='notes'){const gs=(ANA[sp]&&ANA[sp].gist)||[];return (RP.calm||!gs.length?facts(sp).slice(0,4):gs).map(x=>`<p>${RP.calm||!gs.length?'':`<b>${esc(s('lab_g'))}:</b> `}${esc(x)}</p>`).join('')}
+ if(k==='tail'){const M=morph(sp),r=M.mean?g.peak_min/M.mean:0,[d,t]=g.peak_at.split(' ');return `<div class="tl"><div><b>${N(g.peak_min)}</b><span>${esc(s('tl_peak',{t:dfmt(d)+' '+t}))}</span></div><div><b>${M.mean<10?M.mean.toFixed(1):N(M.mean)}</b><span>${esc(s('tl_mean'))}</span></div><div><b>×${r<10?r.toFixed(1):N(r)}</b><span>${esc(s('tl_r'))}</span></div></div><p>${esc(KIND[sp]<10?s('tail_k'):s('burst_k',{x:burstOf(sp)}))}</p>${clawK(sp)}<p class="quiet">${esc(s('shape_k',{p:g.active}))}</p>`}
+ if(k==='notes'){const gs=(ANA[sp]&&ANA[sp].gist)||[];return feelK(sp)+(RP.calm||!gs.length?facts(sp).slice(0,4):gs).map(x=>`<p>${RP.calm||!gs.length?'':`<b>${esc(s('lab_g'))}:</b> `}${esc(x)}</p>`).join('')}
  return ''}
 
 Object.assign(S.en,{sp_now:'this minute, {t}',sp_far:'so far, {d}',sp_pres:'of minutes, 93 days',
@@ -873,6 +886,46 @@ Object.assign(S.my,{sp_now:'ဤမိနစ်၊ {t}',sp_far:'ယခုထိ�
  heart_k:'တစ်မိနစ် တောင်းဆိုမှု {a}–{b}။ အမြင့်ဆုံး- ဤနေ့ အများဆုံးမိနစ် {m}။ ဤနေ့- {n}။',heart_none:'ဤမိနစ်တွင် ရေထဲ မရှိပါ။',
  tl_peak:'အများဆုံးမိနစ်၊ {t}',tl_mean:'ရှိနေစဉ် ပုံမှန်မိနစ်',tl_r:'အများဆုံး နှင့် ပုံမှန်',
  tail_k:'အမြီးခွ နက်လေ လှိုင်းလိုက် လာလေ။',shape_k:'ကိုယ်ထည် ရှည်ပြီး သွယ်လေ ကြာကြာရှိလေ- မိနစ်များ၏ {p}%။'});
+
+/* ---------- the cast: what each caller is, and what its parts are called. [English, Thai, Burmese] ---------- */
+const CASTN={GPTBot:[['Lobster','Walks into the pot, and walks in again.'],['กุ้งล็อบสเตอร์','เดินเข้าลอบ แล้วก็เดินเข้าไปอีก'],['ကျောက်ပုစွန်','ထောင်ချောက်ထဲ ဝင်သည်။ ပြီးတော့ ထပ်ဝင်သည်။']],
+ ClaudeBot:[['Christmas Island red crab','Away nine minutes in ten. Then the road is red.'],['ปูแดงเกาะคริสต์มาส','เก้าในสิบนาทีไม่อยู่ พอมา ถนนก็แดงทั้งสาย'],['ခရစ္စမတ်ကျွန်း ကဏန်းနီ','ဆယ်မိနစ်တွင် ကိုးမိနစ် မရှိ။ လာလျှင် လမ်းတစ်လျှောက် နီသွားသည်။']],
+ Bytespider:[['Spider crab','All legs, picking through the files.'],['ปูแมงมุม','มีแต่ขา คุ้ยไปตามไฟล์'],['ပင့်ကူကဏန်း','ခြေထောက်ချည်း၊ ဖိုင်များကြား လိုက်ကောက်သည်။']],
+ 'meta-externalagent':[['Decorator crab','Wears scraps of wherever it has been.'],['ปูนักแต่งตัว','สวมเศษจากทุกที่ที่เคยไป'],['အလှဆင်ကဏန်း','ရောက်ခဲ့ရာမှ အပိုင်းအစများကို ဝတ်ထားသည်။']],
+ Amazonbot:[['Fiddler crab','Sifts the beach grain by grain.'],['ปูก้ามดาบ','ร่อนทั้งหาดทีละเม็ด'],['လက်မတစ်ဖက်ကြီး ကဏန်း','ကမ်းခြေကို သဲတစ်စေ့ချင်း စစ်သည်။']],
+ 'Chrome string, no Chrome':[['Hermit crab','A soft thing in a borrowed shell.'],['ปูเสฉวน','ตัวนิ่มในเปลือกที่ยืมมา'],['ခရုခွံငှား ကဏန်း','ငှားထားသော ခရုခွံထဲက နူးညံ့သည့်ကိုယ်။']],
+ Googlebot:[['Green turtle','Old, and back at the same beach at its hour.'],['เต่าตนุ','แก่แล้ว และกลับมาหาดเดิมตามเวลา'],['ပင်လယ်လိပ်စိမ်း','အိုပြီ။ မိမိအချိန်တွင် ထိုကမ်းခြေသို့ပင် ပြန်လာသည်။']],
+ 'OAI-SearchBot':[['Octopus','An arm in each of three jars.'],['หมึกสาย','ล้วงสามไหพร้อมกัน'],['ရေဘဝဲ','အိုးသုံးလုံးထဲ လက်တစ်ဖက်စီ။']],
+ Applebot:[['Nautilus','A polished shell with sealed rooms.'],['หอยงวงช้าง','เปลือกขัดเงา ข้างในเป็นห้องปิด'],['နော်တီးလပ်','ပြောင်လက်သောအခွံ၊ အတွင်းတွင် ပိတ်ထားသောအခန်းများ။']],
+ datacentre:[['Siphonophore','Passes for one animal. It is a colony.'],['ไซโฟโนฟอร์','ดูเหมือนตัวเดียว ที่จริงเป็นอาณานิคม'],['ဆိုင်ဖိုနိုဖိုး','တစ်ကောင်တည်းဟု ထင်ရသည်။ အစုအဝေးတစ်ခု ဖြစ်သည်။']],
+ ExaSearchBot:[['Butterflyfish','Picks at one thing.'],['ปลาผีเสื้อ','เล็มอยู่อย่างเดียว'],['လိပ်ပြာငါး','တစ်မျိုးတည်းကိုသာ ကိုက်စားသည်။']],
+ SemrushBot:[['Goatfish','Feels for the rules with its whiskers.'],['ปลาแพะ','ใช้หนวดคลำหากฎ'],['ဆိတ်ငါး','စည်းကမ်းများကို နှုတ်ခမ်းမွေးဖြင့် စမ်းသည်။']],
+ headless:[['Fish with no head','A browser with no screen: it swims without eyes.'],['ปลาไม่มีหัว','เบราว์เซอร์ไม่มีจอ ว่ายทั้งที่ไม่มีตา'],['ခေါင်းမဲ့ငါး','မျက်နှာပြင်မရှိသော ဘရောက်ဇာ၊ မျက်စိမရှိဘဲ ကူးသည်။']],
+ rest:[['Sardines','Each too small to name. Together, one request in six or seven.'],['ปลาซาร์ดีน','แต่ละตัวเล็กเกินจะมีชื่อ รวมกันแล้วหนึ่งในหกหรือเจ็ดคำขอ'],['ဆာဒင်းငါး','တစ်ကောင်ချင်းက အမည်ပေးရန် သေးလွန်းသည်။ ပေါင်းလျှင် တောင်းဆိုမှု ခြောက်ခု သို့မဟုတ် ခုနစ်ခုတွင် တစ်ခု။']]};
+const PARTN={carapace:['Shell','กระดอง','အခွံ'],shell:['Shell','เปลือก','ခရုခွံ'],mantle:['Mantle','ลำตัว','ကိုယ်ထည်'],threads:['Threads','สาย','အမျှင်'],legs:['Legs','ขา','ခြေထောက်'],edge:['Shell edge','ขอบกระดอง','အခွံစွန်း'],arms:['Arms','แขน','လက်တံ'],
+ tentacles:['Tentacles','หนวด','နှာမောင်း'],bells:['Bells','ระฆัง','ခေါင်းလောင်း'],claws:['Claws','ก้าม','လက်မ'],flippers:['Flippers','ขาพาย','လက်ခတ်'],eyes:['Eyes','ตา','မျက်စိ'],hood:['Hood','แผ่นคลุมหัว','ခေါင်းဖုံး'],float:['Float','ทุ่น','ဖော့']};
+const UNITN={legs:['joint','ข้อ','အဆစ်'],arms:['stretch of arm','ช่วงแขน','လက်တံပိုင်း'],edge:['plate','แผ่น','အချပ်'],tentacles:['tentacle','เส้น','နှာမောင်း'],bells:['bell','ระฆัง','ခေါင်းလောင်း']};
+const HASP={spine:k=>k===15||k===18?'shell':k===17?'mantle':k===19?'threads':'carapace',fin:k=>walks(k)?'legs':{16:'edge',17:'arms',18:'tentacles',19:'bells'}[k],tail:k=>walks(k)?'claws':{16:'flippers',17:'eyes',18:'hood',19:'float'}[k]};
+const animal=sp=>CASTN[sp][LI()][0],castLine=sp=>CASTN[sp][LI()][1];
+const part=(sp,o)=>KIND[sp]>=10&&HASP[o]?PARTN[HASP[o](KIND[sp])][LI()]:s('an_'+o),unitOf=sp=>(UNITN[HASP.fin(KIND[sp])]||[''])[LI()]||'',burstOf=sp=>{const t=part(sp,'tail');return L==='en'?t.toLowerCase():t};
+/* claws: what it did when search began to answer "pay first". feelers and whiskers: robots.txt */
+const clawK=sp=>{const g=ANA[sp]&&ANA[sp].gate,k=walks(KIND[sp])&&g&&(g.kind==='more'?'claw_up':g.kind==='stop'?'claw_in':'');return k?`<p>${esc(s(k))}</p>`:''};
+const feelK=sp=>{const k=KIND[sp];if(!walks(k)&&k!==5)return '';const g=VK.guide[sp],n=g.diet[VK.foods.indexOf('robots')],x=1000*n/g.n;return `<p>${esc(s(k===5?'whisk_k':'feel_k',{n:N(n),x:x<.1?x.toFixed(3):x<10?x.toFixed(1):N(x)}))}</p>`};
+Object.assign(S.en,{an_hint:'Tap a part of the body.',band_k:'Requests a day: one band a day. White: the day in the tank. Outlined: search missing from the data.',thread_k:'Requests a day: one thread a day. White: the day in the tank. Outlined: search missing from the data.',
+ fin_a:'Requests by hour, Chiang Mai time. Busiest hour: {t}.',hour_k:'Requests by hour over 93 days, Chiang Mai time: one {u} an hour. White: now. Busiest hour: {t}.',
+ burst_k:'The bigger the {x}, the burstier the caller.',claw_up:'Claws up: refused at search, it asked for more.',claw_in:'Claws folded: refused at search, it stopped.',
+ feel_k:'Feelers: it read robots.txt, the house rules, {n} times in 93 days. {x} in every 1,000 requests.',whisk_k:'Whiskers: it read robots.txt, the house rules, {n} times in 93 days. {x} in every 1,000 requests.',shape_k:'Here in {p}% of minutes.',
+ cast_k:'Reading the bodies. Size: all it asked for in 93 days. Bands, vertebrae, threads: the 93 days. Legs, arms, fins, bells: the 24 hours. Feelers and whiskers: how often it reads robots.txt. Claws, when search was refused: up, it asked for more; folded, it stopped. A shoal of sardines counts as one animal. The animal and its colour are names, not measurements.'});
+Object.assign(S.th,{an_hint:'แตะส่วนใดของตัวก็ได้',band_k:'คำขอต่อวัน: หนึ่งแถบต่อหนึ่งวัน สีขาว: วันที่อยู่ในตู้ เส้นขอบ: ข้อมูลไม่มีการค้นหา',thread_k:'คำขอต่อวัน: หนึ่งสายต่อหนึ่งวัน สีขาว: วันที่อยู่ในตู้ เส้นขอบ: ข้อมูลไม่มีการค้นหา',
+ fin_a:'คำขอตามชั่วโมง เวลาเชียงใหม่ ชั่วโมงที่มากที่สุด: {t}',hour_k:'คำขอตามชั่วโมงใน 93 วัน เวลาเชียงใหม่ หนึ่ง{u}ต่อหนึ่งชั่วโมง สีขาว: ตอนนี้ ชั่วโมงที่มากที่สุด: {t}',
+ burst_k:'{x}ยิ่งใหญ่ ยิ่งมาเป็นระลอก',claw_up:'ก้ามชู: ถูกปฏิเสธที่หน้าค้นหา แล้วขอเพิ่ม',claw_in:'ก้ามพับ: ถูกปฏิเสธที่หน้าค้นหา แล้วหยุด',
+ feel_k:'หนวด: อ่าน robots.txt ซึ่งเป็นกฎของบ้าน {n} ครั้งใน 93 วัน หรือ {x} ครั้งต่อ 1,000 คำขอ',whisk_k:'หนวดใต้คาง: อ่าน robots.txt ซึ่งเป็นกฎของบ้าน {n} ครั้งใน 93 วัน หรือ {x} ครั้งต่อ 1,000 คำขอ',shape_k:'อยู่ที่นี่ {p}% ของทุกนาที',
+ cast_k:'วิธีอ่านตัวสัตว์ ขนาด: คำขอทั้งหมดใน 93 วัน แถบ ข้อกระดูก สาย: 93 วัน ขา แขน ครีบ ระฆัง: 24 ชั่วโมง หนวด: อ่าน robots.txt บ่อยแค่ไหน ก้าม ตอนที่การค้นหาถูกปฏิเสธ: ชูคือขอเพิ่ม พับคือหยุด ปลาซาร์ดีนหนึ่งฝูงนับเป็นสัตว์หนึ่งตัว ชนิดของสัตว์และสีใช้แทนชื่อ ไม่ใช่ค่าที่วัด'});
+Object.assign(S.my,{an_hint:'ကိုယ်အစိတ်အပိုင်းတစ်ခုကို နှိပ်ပါ။',band_k:'တစ်ရက်လျှင် တောင်းဆိုမှု- တစ်ရက် အစင်းတစ်စင်း။ အဖြူ- ကန်ထဲရှိ နေ့။ အနားသတ်- ရှာဖွေမှု ဒေတာမရှိ။',thread_k:'တစ်ရက်လျှင် တောင်းဆိုမှု- တစ်ရက် အမျှင်တစ်မျှင်။ အဖြူ- ကန်ထဲရှိ နေ့။ အနားသတ်- ရှာဖွေမှု ဒေတာမရှိ။',
+ fin_a:'နာရီအလိုက် တောင်းဆိုမှု၊ ချင်းမိုင်အချိန်။ အများဆုံးနာရီ- {t}။',hour_k:'ရက် 93 အတွင်း နာရီအလိုက် တောင်းဆိုမှု၊ ချင်းမိုင်အချိန်။ တစ်နာရီလျှင် {u} တစ်ခု။ အဖြူ- ယခု။ အများဆုံးနာရီ- {t}။',
+ burst_k:'{x} ကြီးလေ လှိုင်းလိုက် လာလေ။',claw_up:'လက်မ ထောင်ထား- ရှာဖွေမှုတွင် ငြင်းခံရပြီး ပိုတောင်းသည်။',claw_in:'လက်မ ခေါက်ထား- ရှာဖွေမှုတွင် ငြင်းခံရပြီး ရပ်သွားသည်။',
+ feel_k:'အာရုံခံမွေး- အိမ်စည်းကမ်းဖြစ်သော robots.txt ကို ရက် 93 အတွင်း {n} ကြိမ် ဖတ်သည်။ တောင်းဆိုမှု 1,000 လျှင် {x} ကြိမ်။',whisk_k:'နှုတ်ခမ်းမွေး- အိမ်စည်းကမ်းဖြစ်သော robots.txt ကို ရက် 93 အတွင်း {n} ကြိမ် ဖတ်သည်။ တောင်းဆိုမှု 1,000 လျှင် {x} ကြိမ်။',shape_k:'မိနစ်များ၏ {p}% တွင် ရှိနေသည်။',
+ cast_k:'ကိုယ်ထည်များကို ဖတ်နည်း။ အရွယ်- ရက် 93 အတွင်း တောင်းဆိုမှုအားလုံး။ အစင်း၊ ကျောရိုးဆစ်၊ အမျှင်- ရက် 93။ ခြေထောက်၊ လက်တံ၊ ဆူးတောင်၊ ခေါင်းလောင်း- 24 နာရီ။ အာရုံခံမွေး- robots.txt ကို ဖတ်သည့်အကြိမ်။ ရှာဖွေမှု ငြင်းခံရချိန် လက်မ- ထောင်လျှင် ပိုတောင်းသည်၊ ခေါက်လျှင် ရပ်သွားသည်။ ဆာဒင်းတစ်အုပ်ကို သတ္တဝါတစ်ကောင်ဟု ရေတွက်သည်။ သတ္တဝါအမျိုးအစားနှင့် အရောင်သည် အမည်သာဖြစ်ပြီး တိုင်းတာချက် မဟုတ်။'});
 
 /* ---------- Reading the clock: numbers measured from CL, guesses chosen by the rules below ---------- */
 const ANA={},G0=3*24+20,CUTI=6*24+21,D0DOW=new Date(Date.UTC(2026,8,8)).getUTCDay();
@@ -969,7 +1022,7 @@ function guide(){const G=VK.guide,sps=order(),tm=x=>{const [d,t]=x.split(' ');re
  let h=`<div class="bill" style="margin-top:28px"><h3>${esc(s('g_bill'))}</h3><div class="big">${money(tot)}</div><p class="quiet">${esc(s('g_bill_sub'))}</p><div class="gbar">${costs.map(([sp,c])=>`<i title="${esc(spName(sp))} ${money(c)}" style="width:${(100*c/tot).toFixed(2)}%;background:${col(sp)}"></i>`).join('')}</div>
  <ol class="costs">${costs.filter(x=>x[1]>=1).map(([sp,c])=>`<li><span><i class="dot" style="background:${col(sp)}"></i>${esc(spName(sp))}</span><span class="num">${money(c)} · ${(100*c/tot).toFixed(1)}%</span></li>`).join('')}</ol><p class="quiet">${esc(s('g_bill_people'))}</p></div>`;$('bill').innerHTML=h;h='<div class="grid">';
  for(const sp of sps){const g=G[sp],c=col(sp),tg=tagOf(sp),cc=g.countries[0],w=ANA[sp].with;
-  h+=`<article class="g${dimC(sp)}"><header><canvas data-s="${esc(sp)}" aria-hidden="true"></canvas><div><h3>${esc(spName(sp))}</h3><p class="quiet">${esc(spOwner(sp))}</p></div>${tg?`<span class="tag">${esc(s(tg))}</span>`:''}</header>
+  h+=`<article class="g${dimC(sp)}"><header><canvas data-s="${esc(sp)}" aria-hidden="true"></canvas><div><h3>${esc(spName(sp))}</h3><p class="quiet">${esc(spOwner(sp))} · ${esc(animal(sp))}</p></div>${tg?`<span class="tag">${esc(s(tg))}</span>`:''}</header>
   <div class="gn">${N(g.n)} <span class="quiet">${esc(s('g_total'))}</span></div><div class="grow"><div class="gc">${clock(g.hours,c)}</div><ul>
   <li>${esc(s('g_here',{p:g.active}))}</li><li>${esc(s('g_pmin',{n:N(g.peak_min),t:tm(g.peak_at)}))}</li><li>${esc(s('g_psec',{n:N(g.peak_sec)}))}</li>${cc?`<li>${esc(s('g_from',{c:ccName(cc[0])}))}</li>`:''}${g.cost>=.01?`<li>${esc(s('g_cost',{usd:money(g.cost)}))}</li>`:''}${w.length?`<li>${esc(s('g_with',{x:w.map(spName).join(', ')}))}</li>`:''}</ul></div>
   ${strip(g.daily,c)}<div class="sends"><span>${esc(dfmt(DAYS[0]))}</span><span>${esc(dfmt(DAYS.at(-1)))}</span></div>${diet(g.diet,c)}<p class="g-best" style="margin:10px 0 0;font-size:15px"><b>${esc(s('lab_g'))}:</b> ${esc(dayG(sp))}</p></article>`}

@@ -16,8 +16,11 @@ import {
     BufferUsage, TextureFormat, VertexFormat, VertexStepMode, CompareFunction, BlendFactor, LoadOp, StoreOp, IndexFormat,
 } from "rive/gpu_enums";
 import { Mesh, buildSkin, buildInside, buildProps } from "./shapes";
+import { buildBeast } from "./beasts";
 
 const KINDS: i32 = 14;
+const BEASTS: i32 = 10;         // kinds 10 to 19
+const NEAR: i32 = 26;           // up to this many of one kind are drawn fine
 const DAYS: i32 = 93;
 const HOURS: i32 = 24;
 const SKIN: i32 = 37 * 4;
@@ -142,6 +145,8 @@ export class Sea extends Layout {
     inside: GPUPipeline? = null;
     skin: GPUPipeline? = null;
     lights: GPUPipeline? = null;
+    solid: GPUPipeline? = null;
+    bells: GPUPipeline? = null;
     built: bool = false;
 
     frameU: GPUBuffer? = null;
@@ -154,6 +159,14 @@ export class Sea extends Layout {
     insideHi: Geo? = null;
     insideLo: Geo? = null;
     propGeo: Geo? = null;
+    beast: Array<Geo> = [];        // per kind: solid fine, solid coarse, shell fine, shell coarse
+    beastV: GPUBuffer? = null;
+    beastB: ArrayBuffer = new ArrayBuffer(MAX_FISH * FISH * 4);
+    beastRaw: StaticArray<f32> = new StaticArray<f32>(MAX_FISH * FISH);
+    beastKind: StaticArray<i32> = new StaticArray<i32>(MAX_FISH);
+    beastAt: StaticArray<i32> = new StaticArray<i32>(BEASTS + 1);
+    beastN: i32 = 0;
+    specKind: i32 = 0;
     floorV: GPUBuffer? = null;
     floorI: GPUBuffer? = null;
     floorN: u32 = 0;
@@ -233,7 +246,8 @@ export class Sea extends Layout {
         let sProp = context.shader("shaders/prop");
         let sFish = context.shader("shaders/fish");
         let sSprite = context.shader("shaders/sprite");
-        if (sBack == null || sFloor == null || sProp == null || sFish == null || sSprite == null) { context.log("a shader is missing"); return; }
+        let sBeast = context.shader("shaders/beast");
+        if (sBack == null || sFloor == null || sProp == null || sFish == null || sSprite == null || sBeast == null) { context.log("a shader is missing"); return; }
         let n = this.samples;
         let V = VertexStepMode.vertex;
         let I = VertexStepMode.instance;
@@ -247,15 +261,19 @@ export class Sea extends Layout {
         this.skin = pipe(canvas, sFish, "fsOut", fishL, n, false, less, true);
         this.lights = pipe(canvas, sSprite, "fs", [attr(8, V, [2], 0), attr(<u32>SPRITE * 4, I, [4, 4, 4], 1)], n, false, less, true);
 
+        let beastL = [attr(64, V, [4, 4, 4, 4], 0), attr(<u32>FISH * 4, I, [4, 4, 4], 4)];
+        this.solid = pipe(canvas, sBeast, "fsIn", beastL, n, true, less, false);
+        this.bells = pipe(canvas, sBeast, "fsOut", beastL, n, false, less, true);
+
         let u = BufferUsage.uniform;
         this.frameU = new GPUBuffer(u, <u32>FRAME * 4);
         this.specU = new GPUBuffer(u, <u32>FRAME * 4);
         this.skinU = new GPUBuffer(u, <u32>this.skinB.byteLength);
-        let list = [this.back!, this.back2!, this.ground!, this.props!, this.inside!, this.skin!, this.lights!];
+        let list = [this.back!, this.back2!, this.ground!, this.props!, this.inside!, this.skin!, this.lights!, this.solid!, this.bells!];
         for (let i = 0; i < list.length; i++) {
             for (let k = 0; k < 2; k++) {
                 let ubos = [new GPUBindGroupUBO(0, k == 0 ? this.frameU! : this.specU!)];
-                if (i == 4 || i == 5) { ubos.push(new GPUBindGroupUBO(1, this.skinU!)); }
+                if (i == 4 || i == 5 || i >= 7) { ubos.push(new GPUBindGroupUBO(1, this.skinU!)); }
                 this.groups.push(new GPUBindGroup(list[i].getBindGroupLayout(0), ubos));
             }
         }
@@ -264,6 +282,12 @@ export class Sea extends Layout {
         this.insideHi = new Geo(buildInside(true));
         this.insideLo = new Geo(buildInside(false));
         this.propGeo = new Geo(buildProps());
+        for (let k = 0; k < BEASTS; k++) {
+            let fine = buildBeast(10 + k, true), coarse = buildBeast(10 + k, false);
+            this.beast.push(new Geo(fine[0])); this.beast.push(new Geo(coarse[0]));
+            this.beast.push(new Geo(fine[1])); this.beast.push(new Geo(coarse[1]));
+        }
+        this.beastV = new GPUBuffer(BufferUsage.vertex, <u32>this.beastB.byteLength);
         this.buildFloor();
         let q = new ArrayBuffer(32);
         let c: StaticArray<f32> = [-1, -1, 1, -1, 1, 1, -1, 1];
@@ -341,6 +365,8 @@ export class Sea extends Layout {
             store<f32>(p, t.two(0, 2), 44);        // pace
             for (let k = 0; k < 3; k++) { store<f32>(p + (<usize>k << 2), t.two(-0.5, 0.5), 48); }
             for (let k = 0; k < 3; k++) { store<f32>(p + (<usize>k << 2), t.two(-0.5, 0.5), 64); }
+            store<f32>(p, t.two(0, 1), 60);        // how often it reads the rules
+            store<f32>(p, <f32>t.one(), 76);       // what it did when refused
             for (let k = 0; k < 6; k++) { store<f32>(p + (<usize>k << 2), t.two(0, 1), 80); }
             for (let k = 0; k < HOURS; k++) { store<f32>(p + (<usize>k << 2), t.two(0, 1), 112); }
             for (let k = 0; k < DAYS; k++) { store<f32>(p + (<usize>k << 2), t.two(0, 1), 208); }
@@ -541,18 +567,21 @@ export class Sea extends Layout {
             let sy2 = t.three(-4, 4);
             let sp2 = t.two(-2, 2);
             let organ = <f32>t.one();
-            let h = load<f32>(changetype<usize>(this.skinB) + <usize>(sp * SKIN * 4), 16);
+            let far2 = t.three(0, 12);
+            let sink = t.two(-1, 1);
+            let claw2 = t.two(0, 1);
+            let lift = t.two(0, 1);
+            this.specKind = <i32>load<f32>(changetype<usize>(this.skinB) + <usize>(sp * SKIN * 4), 12);
             let asp = aspect * r[2] / Mathf.max(r[3], 0.001);
             let tan: f32 = 0.24;
-            let far2 = Mathf.max((0.50 + 0.09 * Mathf.cos(sy2)) / (tan * asp), (1.60 * h + 0.03 + 0.40 * Mathf.abs(Mathf.sin(sp2))) / tan);
             let turn = Mathf.abs(Mathf.sin(sy2));
-            this.camera(0, 0.10 * far2, far2 + 0.10 * turn, asp, tan);
+            this.camera(0, lift * far2, far2 + 0.10 * turn, asp, tan);
             F[32] = -0.35; F[33] = 0.75; F[34] = 0.56; F[35] = 0.85;
             F[39] = 0;
             F[44] = r[2]; F[45] = r[3]; F[46] = (r[0] + r[2] * 0.5) * 2 - 1; F[47] = 1 - (r[1] + r[3] * 0.5) * 2;
             F[49] = 1; F[50] = organ;
             this.specU!.update(0, this.copySpec());
-            this.push(changetype<usize>(this.specB), 0, -h * 0.30, 0, 1, sy2, sp2, 0, <f32>sp, this.time * 2.4, 1, 0.30, 0);
+            this.push(changetype<usize>(this.specB), 0, sink, 0, 1, sy2, sp2, 0, <f32>sp, this.time * 2.4, 1, this.specKind >= 10 ? <f32>0.55 : <f32>0.30, this.specKind >= 10 ? claw2 : <f32>0);
             this.specV!.update(0, this.specB);
         }
 
@@ -563,6 +592,8 @@ export class Sea extends Layout {
         let fx = F[0];
         let count = 0;
         let mini = 0;
+        let walk = 0;
+        let bRaw = changetype<usize>(this.beastRaw);
         this.spriteN = 0;
         let eye = changetype<usize>(this.frameB);
         let ex = load<f32>(eye, 64), ey = load<f32>(eye, 68), ez = load<f32>(eye, 72);
@@ -587,12 +618,18 @@ export class Sea extends Layout {
                     let q = (hash(f * 5.3) * 2 - 1) * 0.13;
                     let tw = this.time * (0.7 + hash(f) * 0.8) + f;
                     u += 0.03 * Mathf.sin(tw); v += 0.02 * Mathf.cos(tw * 1.3); q += 0.03 * Mathf.sin(tw * 0.8);
-                    let g = size * 1.35;
+                    let g = size * 1.45;
                     this.push(changetype<usize>(this.miniB) + <usize>(mini * FISH * 4),
-                        x + (u * cy - q * s) * g, y + v * g, z + (u * s + q * cy) * g, size * (0.26 + 0.10 * hash(f * 9.1)),
+                        x + (u * cy - q * s) * g, y + v * g, z + (u * s + q * cy) * g, size * (0.36 + 0.10 * hash(f * 9.1)),
                         yw + 0.25 * Mathf.sin(tw * 0.9), pt + 0.15 * Mathf.sin(tw * 1.1), rl, <f32>sp, ph + f * 1.7, al, amp, bend);
                     mini++;
                 }
+                continue;
+            }
+            if (kind >= 10) {
+                if (walk >= MAX_FISH) { continue; }
+                this.push(bRaw + <usize>(walk * FISH * 4), x, y, z, size, yw, pt, rl, <f32>sp, ph, al, amp, bend);
+                this.beastKind[walk++] = <i32>kind - 10;
                 continue;
             }
             if (count >= MAX_FISH) { continue; }
@@ -605,6 +642,19 @@ export class Sea extends Layout {
         this.sort(count);
         let out = changetype<usize>(this.fishB);
         for (let i = 0; i < count; i++) { memory.copy(out + <usize>(i * FISH * 4), raw + <usize>(this.order[i] * FISH * 4), FISH * 4); }
+        // the rest, one kind after another
+        let bOut = changetype<usize>(this.beastB), put = 0;
+        for (let k = 0; k < BEASTS; k++) {
+            this.beastAt[k] = put;
+            for (let i = 0; i < walk; i++) {
+                if (this.beastKind[i] != k) { continue; }
+                memory.copy(bOut + <usize>(put * FISH * 4), bRaw + <usize>(i * FISH * 4), FISH * 4);
+                put++;
+            }
+        }
+        this.beastAt[BEASTS] = put;
+        this.beastN = put;
+        if (put > 0) { this.beastV!.update(0, this.beastB, <u32>(put * FISH * 4)); }
         this.fishN = count;
         this.miniN = mini;
         this.shadowN = this.spriteN;
@@ -727,6 +777,7 @@ export class Sea extends Layout {
             pass.setVertexBuffer(1, this.fishV!);
             (hi ? this.insideHi! : this.insideLo!).draw(pass, <u32>this.fishN);
         }
+        this.beasts(pass, false);
         pass.setPipeline(this.back!);
         this.bind(pass, 0, 0);
         pass.draw(3);
@@ -743,6 +794,7 @@ export class Sea extends Layout {
             pass.setVertexBuffer(1, this.fishV!);
             (hi ? this.skinHi! : this.skinLo!).draw(pass, <u32>this.fishN);
         }
+        this.beasts(pass, true);
         this.sprites(pass, this.shadowN, this.spriteN - this.shadowN);
         if (this.specOn) { this.specimen(pass); }
         pass.finish();
@@ -753,6 +805,22 @@ export class Sea extends Layout {
         renderer.restore();
         this.drawn++;
         if (this.drawn == 2 && this.ready != null) { this.ready!.value = 1; }
+    }
+
+    // solid bodies with their shells, then whatever is glass
+    private beasts(pass: GPURenderPass, glass: bool): void {
+        if (this.beastN == 0) { return; }
+        pass.setPipeline(glass ? this.bells! : this.solid!);
+        this.bind(pass, glass ? 8 : 7, 0);
+        for (let k = 0; k < BEASTS; k++) {
+            let n = this.beastAt[k + 1] - this.beastAt[k];
+            if (n <= 0 || (glass && k != 9)) { continue; }
+            let lo = n > NEAR ? 1 : 0;
+            pass.setVertexBuffer(1, this.beastV!, <u32>(this.beastAt[k] * FISH * 4));
+            if (glass) { this.beast[k * 4 + 2 + lo].draw(pass, <u32>n); continue; }
+            this.beast[k * 4 + lo].draw(pass, <u32>n);
+            if (k != 9) { this.beast[k * 4 + 2 + lo].draw(pass, <u32>n); }
+        }
     }
 
     private sprites(pass: GPURenderPass, from: i32, n: i32): void {
@@ -775,6 +843,18 @@ export class Sea extends Layout {
         pass.setPipeline(this.back2!);
         this.bind(pass, 1, 1);
         pass.draw(3);
+        if (this.specKind >= 10) {
+            let k = (this.specKind - 10) * 4;
+            pass.setPipeline(this.solid!);
+            this.bind(pass, 7, 1);
+            pass.setVertexBuffer(1, this.specV!);
+            this.beast[k].draw(pass, 1);
+            pass.setPipeline(this.bells!);
+            this.bind(pass, 8, 1);
+            pass.setVertexBuffer(1, this.specV!);
+            this.beast[k + 2].draw(pass, 1);
+            return;
+        }
         pass.setPipeline(this.inside!);
         this.bind(pass, 4, 1);
         pass.setVertexBuffer(1, this.specV!);

@@ -87,6 +87,13 @@ export function buildInside(hi: bool): Mesh {
     m.sheet(at, seg + 1, rings);
     for (let k = 0; k < 6; k++) { ball(m, 6, <f32>k, hi ? 14 : 6, hi ? 12 : 5); }
     ball(m, 7, 0, hi ? 14 : 6, hi ? 10 : 4);
+    // whiskers, for the one that has them
+    for (let side = -1; side < 2; side += 2) {
+        let n = hi ? 14 : 5, ring = hi ? 6 : 3;
+        at = m.count;
+        for (let a = 0; a <= n; a++) { for (let c = 0; c <= ring; c++) { m.g(<f32>a / <f32>n, <f32>c / <f32>ring * 2 * PI, 8, <f32>side); } }
+        m.sheet(at, ring + 1, n + 1);
+    }
     return m;
 }
 
