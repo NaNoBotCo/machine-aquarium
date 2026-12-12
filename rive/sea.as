@@ -24,13 +24,15 @@ const NEAR: i32 = 26;           // up to this many of one kind are drawn fine
 const DAYS: i32 = 93;
 const HOURS: i32 = 24;
 const SKIN: i32 = 37 * 4;
-const FRAME: i32 = 92;
+const FRAME: i32 = 96;
 const FISH: i32 = 12;
 const SPRITE: i32 = 12;
 const MAX_FISH: i32 = 1200;
 const MAX_MINI: i32 = 3200;
 const MAX_SPRITE: i32 = 3600;
 const F2: StaticArray<f32> = [0, 0];       // where now is on the ground
+const MAX_SPOT: i32 = 4000;
+const FRONT: i32 = 24;          // rows of ground in front of the data
 const HALF: f32 = 0.32492;      // tangent of half the field of view
 
 class Text {
@@ -145,6 +147,8 @@ export class Sea extends Layout {
     inside: GPUPipeline? = null;
     skin: GPUPipeline? = null;
     lights: GPUPipeline? = null;
+    ways: GPUPipeline? = null;
+    stems: GPUPipeline? = null;
     solid: GPUPipeline? = null;
     bells: GPUPipeline? = null;
     built: bool = false;
@@ -199,6 +203,30 @@ export class Sea extends Layout {
     tint: StaticArray<f32> = [0.3, 0.6, 0.6];
     tintNow: StaticArray<f32> = [0.3, 0.6, 0.6];
 
+    // the map: how high the land is, rivers and roads, and where the places stand
+    land: StaticArray<f32> = new StaticArray<f32>(0);
+    grid: i32 = 0;
+    span: f32 = 1.15;
+    wayV: GPUBuffer? = null;
+    wayI: GPUBuffer? = null;
+    wayN: u32 = 0;
+    stem: Geo? = null;
+    spotV: GPUBuffer? = null;
+    spotB: ArrayBuffer = new ArrayBuffer(MAX_SPOT * 24);
+    spotWas: StaticArray<f32> = new StaticArray<f32>(MAX_SPOT);
+    spotNow: StaticArray<f32> = new StaticArray<f32>(MAX_SPOT);
+    spotN: i32 = 0;
+    wasMap: bool = false;
+    nowMap: bool = false;
+    half: f32 = 1.2;
+    mapR: f32 = 1;
+    mapZ: f32 = -1.5;
+    look: StaticArray<f32> = [0, 0, 0];
+    map: PropertyString? = null;
+    spots: PropertyString? = null;
+    mapWas: string = "";
+    spotsWas: string = "";
+
     stat: PropertyString? = null;
     floor: PropertyString? = null;
     frame: PropertyString? = null;
@@ -231,6 +259,8 @@ export class Sea extends Layout {
         this.stat = vm.getString("stat");
         this.floor = vm.getString("floor");
         this.frame = vm.getString("frame");
+        this.map = vm.getString("map");
+        this.spots = vm.getString("spots");
         this.ready = vm.getNumber("ready");
         return true;
     }
@@ -247,7 +277,9 @@ export class Sea extends Layout {
         let sFish = context.shader("shaders/fish");
         let sSprite = context.shader("shaders/sprite");
         let sBeast = context.shader("shaders/beast");
-        if (sBack == null || sFloor == null || sProp == null || sFish == null || sSprite == null || sBeast == null) { context.log("a shader is missing"); return; }
+        let sLines = context.shader("shaders/lines");
+        let sSpot = context.shader("shaders/spot");
+        if (sBack == null || sFloor == null || sProp == null || sFish == null || sSprite == null || sBeast == null || sLines == null || sSpot == null) { context.log("a shader is missing"); return; }
         let n = this.samples;
         let V = VertexStepMode.vertex;
         let I = VertexStepMode.instance;
@@ -265,15 +297,18 @@ export class Sea extends Layout {
         this.solid = pipe(canvas, sBeast, "fsIn", beastL, n, true, less, false);
         this.bells = pipe(canvas, sBeast, "fsOut", beastL, n, false, less, true);
 
+        this.ways = pipe(canvas, sLines, "fs", [attr(32, V, [4, 4], 0)], n, false, less, true);
+        this.stems = pipe(canvas, sSpot, "fs", [attr(24, V, [3, 3], 0), attr(24, I, [4, 2], 2)], n, true, less, false);
+
         let u = BufferUsage.uniform;
         this.frameU = new GPUBuffer(u, <u32>FRAME * 4);
         this.specU = new GPUBuffer(u, <u32>FRAME * 4);
         this.skinU = new GPUBuffer(u, <u32>this.skinB.byteLength);
-        let list = [this.back!, this.back2!, this.ground!, this.props!, this.inside!, this.skin!, this.lights!, this.solid!, this.bells!];
+        let list = [this.back!, this.back2!, this.ground!, this.props!, this.inside!, this.skin!, this.lights!, this.solid!, this.bells!, this.ways!, this.stems!];
         for (let i = 0; i < list.length; i++) {
             for (let k = 0; k < 2; k++) {
                 let ubos = [new GPUBindGroupUBO(0, k == 0 ? this.frameU! : this.specU!)];
-                if (i == 4 || i == 5 || i >= 7) { ubos.push(new GPUBindGroupUBO(1, this.skinU!)); }
+                if (i == 4 || i == 5 || i == 7 || i == 8) { ubos.push(new GPUBindGroupUBO(1, this.skinU!)); }
                 this.groups.push(new GPUBindGroup(list[i].getBindGroupLayout(0), ubos));
             }
         }
@@ -288,6 +323,8 @@ export class Sea extends Layout {
             this.beast.push(new Geo(fine[1])); this.beast.push(new Geo(coarse[1]));
         }
         this.beastV = new GPUBuffer(BufferUsage.vertex, <u32>this.beastB.byteLength);
+        this.stem = new Geo(this.buildStem());
+        this.spotV = new GPUBuffer(BufferUsage.vertex, <u32>this.spotB.byteLength);
         this.buildFloor();
         let q = new ArrayBuffer(32);
         let c: StaticArray<f32> = [-1, -1, 1, -1, 1, 1, -1, 1];
@@ -381,7 +418,7 @@ export class Sea extends Layout {
     private buildFloor(): void {
         // inside the data a vertex on each hour and between; around it, sand
         let cols = 16 + DAYS * 2 - 1;
-        let rows = 14 + HOURS * 4 - 3;
+        let rows = FRONT + 5 + HOURS * 4 - 3;
         this.cols = cols;
         this.rows = rows;
         this.floorB = new ArrayBuffer(cols * rows * 32);
@@ -409,9 +446,9 @@ export class Sea extends Layout {
     }
     private hourAt(r: i32): f32 {
         let n = HOURS * 4 - 3;
-        if (r < 9) { return -0.95 * <f32>(9 - r) / 9.0; }
-        if (r >= 9 + n) { return 1.0 + 0.10 * <f32>(r - 8 - n); }
-        return <f32>(r - 9) / <f32>(n - 1);
+        if (r < FRONT) { return -0.95 * <f32>(FRONT - r) / <f32>FRONT; }
+        if (r >= FRONT + n) { return 1.0 + 0.10 * <f32>(r + 1 - FRONT - n); }
+        return <f32>(r - FRONT) / <f32>(n - 1);
     }
     private ground1(h: StaticArray<f32>, d: f32, o: f32): f32 {
         if (d < 0 || d > 1 || o < 0 || o > 1) { return 0; }
@@ -426,6 +463,27 @@ export class Sea extends Layout {
         let b = h[(i + 1) * HOURS + j] * (1 - fy) + h[(i + 1) * HOURS + j + 1] * fy;
         return a + (b - a) * fx;
     }
+    // the land at a place on the map, both across and up it from -1 to 1
+    private landAt(u: f32, v: f32): f32 {
+        let g = this.grid;
+        if (g < 2) { return 0; }
+        let x = (u / this.span + 1) * 0.5 * <f32>(g - 1);
+        let y = (v / this.span + 1) * 0.5 * <f32>(g - 1);
+        if (x < 0 || y < 0 || x >= <f32>(g - 1) || y >= <f32>(g - 1)) { return 0; }
+        let i = <i32>x, j = <i32>y;
+        let fx = x - <f32>i, fy = y - <f32>j;
+        let h = this.land;
+        let a = h[j * g + i] * (1 - fx) + h[j * g + i + 1] * fx;
+        let b = h[(j + 1) * g + i] * (1 - fx) + h[(j + 1) * g + i + 1] * fx;
+        return a + (b - a) * fy;
+    }
+    private groundAt(mapped: bool, h: StaticArray<f32>, d: f32, o: f32): f32 {
+        if (!mapped) { return this.ground1(h, d, o); }
+        let z: f32 = -0.46 - o * 2.7;
+        return this.landAt((d * 2 - 1) * this.half / this.mapR, (this.mapZ - z) / this.mapR) * this.open(z);
+    }
+    // flat under the stands
+    private open(z: f32): f32 { let k = Mathf.min(Mathf.max((-0.18 - z) / 0.57, 0), 1); return k * k * (3 - 2 * k); }
     private fillFloor(): void {
         let p = changetype<usize>(this.floorB);
         let cols = this.cols;
@@ -436,8 +494,8 @@ export class Sea extends Layout {
                 let d = this.dayAt(c);
                 store<f32>(p, d);
                 store<f32>(p, o, 4);
-                store<f32>(p, this.ground1(this.was, d, o), 8);
-                store<f32>(p, this.ground1(this.now, d, o), 12);
+                store<f32>(p, this.groundAt(this.wasMap, this.was, d, o), 8);
+                store<f32>(p, this.groundAt(this.nowMap, this.now, d, o), 12);
                 p += 32;
             }
         }
@@ -467,6 +525,9 @@ export class Sea extends Layout {
         let t = this.text;
         t.open(text);
         let k = this.ease(this.rise);
+        this.wasMap = k > 0.5 ? this.nowMap : this.wasMap;
+        this.nowMap = t.one() > 0;
+        t.one();                                // turns with every choice, so that the same ground still arrives
         for (let i = 0; i < 3; i++) { this.tint[i] = t.two(0, 1); }
         for (let i = 0; i < DAYS * HOURS; i++) {
             this.was[i] = this.was[i] + (this.now[i] - this.was[i]) * k;
@@ -475,18 +536,108 @@ export class Sea extends Layout {
         this.rise = 0;
         this.fillFloor();
     }
+    private buildStem(): Mesh {
+        let m = new Mesh(6);
+        let up: StaticArray<f32> = [0, 0.55, 0.86, 0.97, 1];
+        let wide: StaticArray<f32> = [1, 0.62, 1.15, 0.75, 0];
+        let N = 5;
+        for (let r = 0; r < 5; r++) {
+            for (let i = 0; i < N; i++) {
+                let a: f32 = <f32>i / <f32>N * 6.2831853;
+                let c = Mathf.cos(a), s = Mathf.sin(a);
+                let rise: f32 = r < 2 ? <f32>0.1 : r == 2 ? <f32>0.35 : r == 3 ? <f32>0.8 : <f32>1;
+                let out = Mathf.sqrt(Mathf.max(0, 1 - rise * rise));
+                m.v.push(c * wide[r]); m.v.push(up[r]); m.v.push(s * wide[r]);
+                m.v.push(c * out); m.v.push(rise); m.v.push(s * out);
+            }
+        }
+        for (let r = 0; r < 4; r++) {
+            for (let i = 0; i < N; i++) {
+                let a = r * N + i, b = r * N + (i + 1) % N;
+                m.i.push(a); m.i.push(a + N); m.i.push(b);
+                m.i.push(b); m.i.push(a + N); m.i.push(b + N);
+            }
+        }
+        return m;
+    }
+    // the map arrives once: land, then rivers and roads, then the places
+    private readMap(text: string): void {
+        let t = this.text;
+        t.open(text);
+        this.grid = <i32>Mathf.round(t.two(0, 4095));
+        this.span = t.two(0, 4);
+        this.land = new StaticArray<f32>(this.grid * this.grid);
+        for (let i = 0; i < this.land.length; i++) { this.land[i] = t.two(0, 1); }
+        let parts = <i32>Mathf.round(t.two(0, 4095)), points = <i32>Mathf.round(t.three(0, 262143));
+        let segs = min(points - parts, 16000);
+        let vb = new ArrayBuffer(segs * 128), ib = new ArrayBuffer(segs * 12);
+        let p = changetype<usize>(vb), q = changetype<usize>(ib), n = 0;
+        for (let k = 0; k < parts; k++) {
+            let kind = <f32>(t.one() * 10 + t.one());
+            let count = t.one();
+            let x0 = t.two(-1.2, 1.2), y0 = t.two(-1.2, 1.2);
+            let h0 = this.landAt(x0, y0);
+            let run = hash(<f32>k) * 3;
+            for (let i = 1; i < count; i++) {
+                let x1 = t.two(-1.2, 1.2), y1 = t.two(-1.2, 1.2);
+                let h1 = this.landAt(x1, y1);
+                let dx = x1 - x0, dy = y1 - y0;
+                let l = Mathf.sqrt(dx * dx + dy * dy) + 0.000001;
+                if (n < segs) {
+                    for (let c = 0; c < 4; c++) {
+                        let far = c > 1;
+                        store<f32>(p, far ? x1 : x0); store<f32>(p, far ? y1 : y0, 4); store<f32>(p, (c & 1) == 0 ? <f32>-1 : <f32>1, 8); store<f32>(p, kind, 12);
+                        store<f32>(p, dx / l, 16); store<f32>(p, dy / l, 20); store<f32>(p, far ? h1 : h0, 24); store<f32>(p, far ? run + l : run, 28);
+                        p += 32;
+                    }
+                    let a = <u16>(n * 4);
+                    store<u16>(q, a); store<u16>(q, a + 1, 2); store<u16>(q, a + 2, 4);
+                    store<u16>(q, a + 1, 6); store<u16>(q, a + 3, 8); store<u16>(q, a + 2, 10);
+                    q += 12;
+                    n++;
+                }
+                run += l;
+                x0 = x1; y0 = y1; h0 = h1;
+            }
+        }
+        this.wayV = new GPUBuffer(BufferUsage.vertex, <u32>vb.byteLength, vb, true);
+        this.wayI = new GPUBuffer(BufferUsage.index, <u32>ib.byteLength, ib, true);
+        this.wayN = <u32>(n * 6);
+        this.spotN = min(<i32>Mathf.round(t.two(0, 4095)), MAX_SPOT);
+        let b = changetype<usize>(this.spotB);
+        for (let i = 0; i < this.spotN; i++) {
+            let u = t.two(-1, 1), v = t.two(-1, 1);
+            store<f32>(b, u); store<f32>(b, v, 4); store<f32>(b, this.landAt(u, v), 8); store<f32>(b, hash(<f32>i + 0.5), 12);
+            b += 24;
+        }
+        if (this.nowMap) { this.fillFloor(); }
+    }
+    private readSpots(text: string): void {
+        let t = this.text;
+        t.open(text);
+        let k = this.ease(this.rise);
+        let b = changetype<usize>(this.spotB);
+        for (let i = 0; i < this.spotN; i++) {
+            this.spotWas[i] = this.spotWas[i] + (this.spotNow[i] - this.spotWas[i]) * k;
+            this.spotNow[i] = <f32>t.one() / 63.0;
+            store<f32>(b, this.spotWas[i], 16); store<f32>(b, this.spotNow[i], 20);
+            b += 24;
+        }
+        this.spotV!.update(0, this.spotB);
+    }
     private ease(x: f32): f32 { return x * x * (3 - 2 * x); }
 
     private camera(eyeX: f32, eyeY: f32, eyeZ: f32, aspect: f32, tan: f32): void {
         let F = this.F;
-        let vp = Mat4.perspective(2 * Mathf.atan(tan), aspect, 0.08, 40) * Mat4.lookAt(eyeX, eyeY, eyeZ, 0, 0, 0, 0, 1, 0);
+        let tx = this.look[0], ty = this.look[1], tz = this.look[2];
+        let vp = Mat4.perspective(2 * Mathf.atan(tan), aspect, 0.08, 40) * Mat4.lookAt(eyeX + tx, eyeY + ty, eyeZ + tz, tx, ty, tz, 0, 1, 0);
         for (let i = 0; i < 16; i++) { F[i] = vp.m[i]; }
         let d = Mathf.sqrt(eyeX * eyeX + eyeY * eyeY + eyeZ * eyeZ);
         let fx = -eyeX / d, fy = -eyeY / d, fz = -eyeZ / d;
         let rx = -fz, rz = fx;
         let rl = Mathf.sqrt(rx * rx + rz * rz);
         rx /= rl; rz /= rl;
-        F[16] = eyeX; F[17] = eyeY; F[18] = eyeZ; F[19] = this.time;
+        F[16] = eyeX + tx; F[17] = eyeY + ty; F[18] = eyeZ + tz; F[19] = this.time;
         F[20] = rx; F[21] = 0; F[22] = rz; F[23] = aspect;
         // up is right crossed with forward
         F[24] = -rz * fy; F[25] = rz * fx - rx * fz; F[26] = rx * fy; F[27] = tan;
@@ -522,6 +673,7 @@ export class Sea extends Layout {
         let yaw = t.three(-4, 4);
         let pitch = t.three(-2, 2);
         let dist = t.three(0.5, 8);
+        for (let i = 0; i < 3; i++) { this.look[i] = t.three(-4, 4); }
         let cp = Mathf.cos(pitch);
         this.camera(dist * Mathf.sin(yaw) * cp, dist * Mathf.sin(pitch), dist * Mathf.cos(yaw) * cp, aspect, HALF);
         F[31] = hour;
@@ -556,6 +708,12 @@ export class Sea extends Layout {
         for (let i = 0; i < KINDS; i++) { F[76 + i] = t.two(0, 1); }
         F[90] = 0; F[91] = 0;
         let lamps = <i32>Mathf.round(t.two(0, 4095));
+        let mapR = t.two(0.5, 3), mapZ = t.three(-6, 6), mapped = t.two(0, 1);
+        if (Mathf.abs(mapR - this.mapR) > 0.002 || Mathf.abs(mapZ - this.mapZ) > 0.002 || Mathf.abs(half - this.half) > 0.004) {
+            this.mapR = mapR; this.mapZ = mapZ; this.half = half;
+            if (this.nowMap || this.wasMap) { this.fillFloor(); }
+        }
+        F[92] = this.mapR; F[93] = this.mapZ; F[94] = mapped; F[95] = t.two(0, 1);
         memory.copy(changetype<usize>(this.frameB), changetype<usize>(F), FRAME * 4);
 
         // the specimen: its own camera, in its own window
@@ -572,6 +730,7 @@ export class Sea extends Layout {
             let claw2 = t.two(0, 1);
             let lift = t.two(0, 1);
             this.specKind = <i32>load<f32>(changetype<usize>(this.skinB) + <usize>(sp * SKIN * 4), 12);
+            this.look[0] = 0; this.look[1] = 0; this.look[2] = 0;
             let asp = aspect * r[2] / Mathf.max(r[3], 0.001);
             let tan: f32 = 0.24;
             let turn = Mathf.abs(Mathf.sin(sy2));
@@ -606,7 +765,8 @@ export class Sea extends Layout {
             if (al <= 0.004) { continue; }
             let kind = load<f32>(changetype<usize>(this.skinB) + <usize>(sp * SKIN * 4), 12);
             let near = 1 - Mathf.min(Mathf.max((y + 0.70) / 1.2, 0), 1);
-            if (z > -0.5 && near > 0.05) { this.light(x, -0.668, z, size * (0.75 + 0.6 * (1 - near)), 14, al * near * 0.42, 6); }
+            let on: f32 = z > -0.5 ? -0.668 : -0.685 + 0.5 * this.landAt(x / this.mapR, (this.mapZ - z) / this.mapR) * this.open(z);
+            if ((z > -0.5 || mapped > 0.9) && near > 0.05) { this.light(x, on, z, size * (0.75 + 0.6 * (1 - near)), 14, al * near * 0.42, 6); }
             if (kind == 4) {
                 // everyone else: many small callers holding the outline of one
                 let cy = Mathf.cos(yw), s = Mathf.sin(yw);
@@ -680,7 +840,7 @@ export class Sea extends Layout {
             let d = day / <f32>(DAYS - 1), o = hour / 24;
             let bx = F2[0], bz = F2[1];
             let by: f32 = -0.70 + 0.50 * this.ground1(this.now, Mathf.min(d, 1), o);
-            let beat = 0.75 + 0.25 * Mathf.sin(T * 1.6);
+            let beat = (0.75 + 0.25 * Mathf.sin(T * 1.6)) * (1 - mapped);
             for (let i = 0; i < 9; i++) { this.light(bx, by + 0.02 + 0.045 * <f32>i, bz, 0.11 - 0.008 * <f32>i, KINDS + 1, (0.55 - 0.055 * <f32>i) * beat, 0); }
         }
         // what drifts in any water
@@ -728,6 +888,7 @@ export class Sea extends Layout {
         return true;
     }
 
+    private F2map(): bool { return load<f32>(changetype<usize>(this.frameB), 94 * 4) > 0.01; }
     private bind(pass: GPURenderPass, which: i32, spec: i32): void { pass.setBindGroup(0, this.groups[which * 2 + spec]); }
 
     private read(): bool {
@@ -741,6 +902,10 @@ export class Sea extends Layout {
         if (s != this.statWas) { this.statWas = s; this.readStat(s); this.build(context); if (this.skinU == null) { return false; } this.skinU!.update(0, this.skinB); }
         let canvas = this.canvas;
         if (canvas == null || this.depthView == null || this.skinU == null) { return false; }
+        let m = this.map;
+        if (m != null) { let v = m.value; if (v.length > 100 && v != this.mapWas) { this.mapWas = v; this.readMap(v); } }
+        let g = this.spots;
+        if (g != null && this.spotN > 0) { let v = g.value; if (v.length >= this.spotN && v != this.spotsWas) { this.spotsWas = v; this.readSpots(v); } }
         let f = floor.value;
         if (f.length > 100 && f != this.floorWas) { this.floorWas = f; this.readFloor(f); }
         return this.readFrame(frame.value);
@@ -767,6 +932,17 @@ export class Sea extends Layout {
         pass.setVertexBuffer(0, this.floorV!);
         pass.setIndexBuffer(this.floorI!, <u32>IndexFormat.uint16);
         pass.drawIndexed(this.floorN);
+        if (this.F2map() && this.wayN > 0) {
+            pass.setPipeline(this.stems!);
+            this.bind(pass, 10, 0);
+            pass.setVertexBuffer(1, this.spotV!);
+            this.stem!.draw(pass, <u32>this.spotN);
+            pass.setPipeline(this.ways!);
+            this.bind(pass, 9, 0);
+            pass.setVertexBuffer(0, this.wayV!);
+            pass.setIndexBuffer(this.wayI!, <u32>IndexFormat.uint16);
+            pass.drawIndexed(this.wayN);
+        }
         pass.setPipeline(this.props!);
         this.bind(pass, 3, 0);
         this.propGeo!.draw(pass, 1);

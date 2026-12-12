@@ -1,0 +1,44 @@
+//#common
+struct VO {
+    @builtin(position) pos: vec4f,
+    @location(0) w: vec3f,
+    @location(1) n: vec3f,
+    @location(2) k: vec3f,   // up the stem, how much is read here, hash
+};
+
+// a place, or a few next to each other, standing on the map: taller and brighter the more its pages were opened.
+// p: stem, up 0 to 1. s: place on the map, height of the ground, hash. q: before, now
+@vertex
+fn vs(@location(0) p: vec3f, @location(1) n: vec3f, @location(2) s: vec4f, @location(3) q: vec2f) -> VO {
+    var o: VO;
+    let R = F.map.x;
+    let v = mix(q.x, q.y, F.now.z) * F.map.z;
+    let near = clamp(length(vec3f(s.x * R, FLOOR, F.map.y - s.y * R) - F.cam.xyz) / 3.2, 0.45, 1.0);
+    let tall = mix(0.55, 1.0, near) * (0.012 + 0.200 * v * v) * smoothstep(0.0, 0.05, v);
+    let fat = near * (0.0024 + 0.0072 * v) * smoothstep(0.0, 0.05, v) * mix(1.0, 1.35, F.map.w);
+    var c = vec3f(s.x * R, 0.0, F.map.y - s.y * R);
+    c.y = FLOOR + s.z * 0.50 * F.map.z * under(c.z) + dune(c.x, c.z);
+    let t = F.cam.w;
+    let lean = p.y * p.y * tall * 0.22;
+    let sway = vec2f(sin(t * 0.9 + c.x * 5.0 + s.w * 2.0), cos(t * 0.7 + c.z * 6.0)) * lean;
+    o.w = c + vec3f(p.x * fat + sway.x, p.y * tall, p.z * fat + sway.y);
+    o.n = n;
+    o.k = vec3f(p.y, v, s.w);
+    o.pos = place(o.w);
+    return o;
+}
+
+@fragment
+fn fs(v: VO) -> @location(0) vec4f {
+    let n = normalize(v.n);
+    let V = normalize(F.cam.xyz - v.w);
+    let s = normalize(F.sun.xyz);
+    let lit = 0.5 + 0.5 * dot(n, s);
+    let base = F.tint.rgb;
+    var c = base * (0.34 + 0.50 * lit * (0.4 + F.sun.w)) * (0.35 + 0.80 * v.k.x);
+    let tip = smoothstep(0.55, 1.0, v.k.x);
+    let beat = 0.88 + 0.12 * sin(F.cam.w * 1.7 + v.k.z * 6.283);
+    c += mix(base, vec3f(1.0, 0.97, 0.88), 0.18 + 0.22 * v.k.y) * tip * (0.30 + 0.75 * v.k.y) * beat;
+    c += base * pow(1.0 - max(dot(n, V), 0.0), 2.0) * 0.35;
+    return vec4f(fog(c, v.w), 1.0);
+}

@@ -1,0 +1,43 @@
+//#common
+struct VO {
+    @builtin(position) pos: vec4f,
+    @location(0) w: vec3f,
+    @location(1) k: vec4f,   // across, kind, strength, along
+};
+
+// rivers and roads of the north, laid over the relief. a: place on the map, side, kind and width. b: direction, height, length so far
+@vertex
+fn vs(@location(0) a: vec4f, @location(1) b: vec4f) -> VO {
+    var o: VO;
+    let R = F.map.x;
+    let kind = floor(a.w / 10.0);
+    let wide = a.w - kind * 10.0;
+    var p = vec3f(a.x * R, 0.0, F.map.y - a.y * R);
+    p.y = FLOOR + b.z * 0.50 * F.map.z * under(p.z) + dune(p.x, p.z) + 0.004;
+    let d = max(dot(p - F.cam.xyz, F.fwd.xyz), 0.2);
+    let px = d * F.up.w * 0.0026;                // about a pixel and a half at that distance
+    let want = (0.0014 + 0.0014 * wide) * select(1.0, 1.35, kind != 1.0) * clamp(d / 3.2, 0.42, 1.0);
+    let thick = max(want, px);
+    let side = normalize(vec3f(b.y, 0.0, b.x));
+    o.w = p + side * a.z * thick;
+    o.k = vec4f(a.z, kind, want / thick, b.w);
+    o.pos = place(o.w);
+    o.pos.z -= 0.0035 * o.pos.w;
+    return o;
+}
+
+@fragment
+fn fs(v: VO) -> @location(0) vec4f {
+    let r = length(v.w.xz - vec2f(0.0, F.map.y)) / F.map.x;
+    var a = (1.0 - smoothstep(0.55, 1.0, abs(v.k.x))) * mix(0.35, 1.0, v.k.z) * F.map.z * smoothstep(1.04, 0.86, r);
+    let L = max(F.sun.w, 0.50 * F.map.w);
+    let t = F.cam.w;
+    var c = vec3f(0.74, 0.74, 0.60) * (0.42 + 0.45 * L);
+    if (v.k.y != 1.0) {
+        let go = 0.5 + 0.5 * sin(v.k.w * 60.0 - t * 2.2);
+        c = vec3f(0.16, 0.62, 0.82) * (0.55 + 0.45 * L) + vec3f(0.30, 0.45, 0.45) * pow(go, 6.0);
+        if (v.k.y > 1.5) { c = vec3f(0.62, 0.95, 1.0) * (0.85 + 0.4 * L); }
+        a *= 0.95;
+    } else { a *= 0.70; }
+    return vec4f(fog(c, v.w) * a, a);
+}

@@ -15,6 +15,7 @@ struct Frame {
     lev: array<vec4f, 2>,   // requests this hour per feeder; [1].z chosen feeder, [1].w search missing
     glow: array<vec4f, 2>,  // feeders being eaten at; [1].z day read, [1].w hour read
     beat: array<vec4f, 4>,  // requests this minute per caller
+    map: vec4f,      // half width of the map, z of its middle, 1 when the ground is the map, how far the eye has risen over it
 };
 @group(0) @binding(0) var<uniform> F: Frame;
 
@@ -31,7 +32,7 @@ fn water(d: vec3f) -> vec3f {
 fn fog(c: vec3f, p: vec3f) -> vec3f {
     let v = p - F.cam.xyz;
     let d = length(v);
-    let k = 1.0 - exp(-max(d - 2.2, 0.0) * 0.30);
+    let k = 1.0 - exp(-max(d - 2.2 - 0.6 * F.map.z - 4.0 * F.map.w, 0.0) * 0.30 * (1.0 - 0.45 * F.map.z));
     return mix(c, water(v / d) * 0.92, clamp(k, 0.0, 1.0) * (1.0 - F.misc.y));
 }
 
@@ -55,6 +56,10 @@ fn place(w: vec3f) -> vec4f {
     c = vec4f(c.xy * F.win.xy + F.win.zw * c.w, c.z * F.misc.x, c.w);
     return c;
 }
+
+// the land goes flat under the stands
+fn under(z: f32) -> f32 { return smoothstep(0.0, 1.0, (-0.18 - z) / 0.57); }
+fn dune(x: f32, z: f32) -> f32 { return 0.016 * sin(x * 5.1 + z * 2.0) + 0.011 * sin(z * 9.0 - x * 2.2); }
 
 fn foodCol(i: i32) -> vec3f {
     if (i == 0) { return vec3f(0.90, 0.72, 0.40); }
