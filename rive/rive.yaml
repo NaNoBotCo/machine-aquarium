@@ -1,0 +1,7 @@
+name: sea
+main: Sea
+scripting: wasm
+shaderOutputs: [glsl, wgsl, msl]
+logs:
+  file: build/rive.log
+  problems: build/problems.log

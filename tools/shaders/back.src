@@ -1,0 +1,50 @@
+//#common
+struct VO { @builtin(position) pos: vec4f, @location(0) ndc: vec2f };
+
+@vertex
+fn vs(@builtin(vertex_index) i: u32) -> VO {
+    var o: VO;
+    let p = vec2f(f32(i32(i & 1u) * 4 - 1), f32(i32(i >> 1u) * 4 - 1));
+    o.pos = vec4f(p, 1.0, 1.0);
+    o.ndc = (p - F.win.zw) / F.win.xy;
+    return o;
+}
+
+fn h1(x: f32) -> f32 { return fract(sin(x * 91.17) * 4375.5453); }
+fn n1(x: f32) -> f32 {
+    let i = floor(x);
+    let f = x - i;
+    return mix(h1(i), h1(i + 1.0), f * f * (3.0 - 2.0 * f));
+}
+
+@fragment
+fn fs(v: VO) -> @location(0) vec4f {
+    let t = F.cam.w;
+    let d = normalize(F.fwd.xyz + F.right.xyz * v.ndc.x * F.right.w * F.up.w + F.up.xyz * v.ndc.y * F.up.w);
+    var c = water(d);
+    let L = F.sun.w;
+    // the surface, seen from below
+    if (d.y > 0.015) {
+        let k = (1.42 - F.cam.y) / d.y;
+        let p = F.cam.xyz + d * k;
+        let storm = F.top.w;
+        let w = caustic(p.xz * 0.62 + vec2f(t * 0.05, 0.0), t * (1.0 + 2.0 * storm));
+        let far = exp(-k * 0.17);
+        c += (F.top.rgb * 0.9 + vec3f(0.10, 0.13, 0.14)) * w * far * (0.16 + 0.75 * L);
+        c += F.top.rgb * far * 0.35 * L;
+    }
+    // shafts of light, fanning from the sun or the moon
+    let s = normalize(F.sun.xyz);
+    let a = normalize(cross(s, vec3f(0.0, 0.0, 1.0)));
+    let b = cross(s, a);
+    let ang = atan2(dot(d, a), dot(d, b));
+    let off = 1.0 - max(dot(d, s), 0.0);
+    var r = n1(ang * 9.0 + t * 0.07) * n1(ang * 23.0 - t * 0.11) + 0.5 * n1(ang * 41.0 + t * 0.16) * n1(ang * 5.0);
+    r = smoothstep(0.22, 1.0, r) * smoothstep(0.0, 0.18, off) * exp(-off * 2.1) * smoothstep(-0.55, 0.35, d.y);
+    c += (F.top.rgb + vec3f(0.05, 0.10, 0.10)) * r * (0.10 + 0.85 * L);
+    if (F.misc.y > 0.5) {
+        let r = length(v.ndc * vec2f(0.8, 0.9));
+        c = mix(vec3f(0.035, 0.125, 0.160), vec3f(0.008, 0.035, 0.050), smoothstep(0.1, 1.3, r));
+    }
+    return vec4f(c, 1.0);
+}
